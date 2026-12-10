@@ -1,0 +1,1570 @@
+{
+  "meta": {
+    "title": "Zero-Shot Morphology Transfer via Privileged-Physics Code-as-Policy",
+    "model_id": "Qwen/Qwen2.5-Coder-3B-Instruct",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "episodes_per_task_per_seed": 10,
+    "episodes_per_morphology_per_seed": 50,
+    "total_episodes_per_morphology_per_method": 150,
+    "morphologies": [
+      "arm_6dof",
+      "gantry_4dof",
+      "planar_2link",
+      "bimanual_dual"
+    ],
+    "morphology_meta": {
+      "arm_6dof": {
+        "display_name": "6-DoF Articulated Arm",
+        "short_name": "6-DoF Arm",
+        "dof": 6,
+        "actuators": 8,
+        "joint_types": "6 Revolute + 2 Prismatic Gripper",
+        "base_pos": [
+          -0.36,
+          0.0,
+          0.0
+        ],
+        "color": "#38bdf8",
+        "description": "Pedestal-mounted UR-style serial manipulator with 6 revolute joints."
+      },
+      "gantry_4dof": {
+        "display_name": "4-DoF Cartesian Gantry",
+        "short_name": "4-DoF Gantry",
+        "dof": 4,
+        "actuators": 6,
+        "joint_types": "3 Prismatic (X,Y,Z) + 1 Revolute Yaw + 2 Gripper",
+        "base_pos": [
+          0.0,
+          0.0,
+          0.5
+        ],
+        "color": "#a78bfa",
+        "description": "Overhead XYZ Cartesian bridge with vertical quill and wrist yaw."
+      },
+      "planar_2link": {
+        "display_name": "2-Link Planar SCARA",
+        "short_name": "2-Link Planar",
+        "dof": 4,
+        "actuators": 6,
+        "joint_types": "2 Horizontal Revolute + 1 Z Quill + 1 Yaw + 2 Gripper",
+        "base_pos": [
+          0.0,
+          -0.36,
+          0.0
+        ],
+        "color": "#34d399",
+        "description": "South-mounted 2-link horizontal SCARA arm with vertical prismatic quill."
+      },
+      "bimanual_dual": {
+        "display_name": "Dual-Arm Bimanual Rig",
+        "short_name": "Dual-Arm Rig",
+        "dof": 8,
+        "actuators": 12,
+        "joint_types": "2x (4 Revolute + 2 Gripper)",
+        "base_pos": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "color": "#fb923c",
+        "description": "Two opposing 4-DoF articulated arms at X=-0.38m and X=+0.38m with dynamic arm routing."
+      }
+    },
+    "tasks": [
+      "reach_lift",
+      "push_goal",
+      "stack",
+      "sort_color",
+      "obstacle_clear"
+    ],
+    "runtime_seconds": {
+      "joint_per_seed": [
+        234.59,
+        245.81,
+        238.63
+      ],
+      "llm_per_seed": [
+        538.53,
+        597.34,
+        558.56
+      ]
+    }
+  },
+  "methods": {
+    "joint_bc_rl": {
+      "by_morphology": {
+        "arm_6dof": {
+          "success_mean": 1.0,
+          "success_std": 0.0,
+          "seed_successes": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "critic_mean": 0.9999,
+          "critic_std": 0.0002,
+          "force_mean": 32.34,
+          "per_task": {
+            "reach_lift": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "push_goal": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "stack": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "sort_color": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "obstacle_clear": {
+              "mean": 1.0,
+              "std": 0.0
+            }
+          }
+        },
+        "gantry_4dof": {
+          "success_mean": 0.0,
+          "success_std": 0.0,
+          "seed_successes": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "critic_mean": 0.1756,
+          "critic_std": 0.0059,
+          "force_mean": 11.55,
+          "per_task": {
+            "reach_lift": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "push_goal": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "stack": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "sort_color": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "obstacle_clear": {
+              "mean": 0.0,
+              "std": 0.0
+            }
+          }
+        },
+        "planar_2link": {
+          "success_mean": 0.0,
+          "success_std": 0.0,
+          "seed_successes": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "critic_mean": 0.1745,
+          "critic_std": 0.008,
+          "force_mean": 6.63,
+          "per_task": {
+            "reach_lift": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "push_goal": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "stack": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "sort_color": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "obstacle_clear": {
+              "mean": 0.0,
+              "std": 0.0
+            }
+          }
+        },
+        "bimanual_dual": {
+          "success_mean": 0.0067,
+          "success_std": 0.0115,
+          "seed_successes": [
+            0.02,
+            0.0,
+            0.0
+          ],
+          "critic_mean": 0.1802,
+          "critic_std": 0.0108,
+          "force_mean": 35.76,
+          "per_task": {
+            "reach_lift": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "push_goal": {
+              "mean": 0.0333,
+              "std": 0.0577
+            },
+            "stack": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "sort_color": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "obstacle_clear": {
+              "mean": 0.0,
+              "std": 0.0
+            }
+          }
+        }
+      },
+      "source_success": 1.0,
+      "zeroshot_transfer_mean": 0.0022,
+      "transfer_retention_ratio": 0.0022
+    },
+    "zeroshot_llm_cap": {
+      "by_morphology": {
+        "arm_6dof": {
+          "success_mean": 0.0,
+          "success_std": 0.0,
+          "seed_successes": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "critic_mean": 0.0633,
+          "critic_std": 0.0274,
+          "force_mean": 37.36,
+          "per_task": {
+            "reach_lift": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "push_goal": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "stack": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "sort_color": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "obstacle_clear": {
+              "mean": 0.0,
+              "std": 0.0
+            }
+          }
+        },
+        "gantry_4dof": {
+          "success_mean": 0.0,
+          "success_std": 0.0,
+          "seed_successes": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "critic_mean": 0.0633,
+          "critic_std": 0.0274,
+          "force_mean": 0.0,
+          "per_task": {
+            "reach_lift": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "push_goal": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "stack": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "sort_color": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "obstacle_clear": {
+              "mean": 0.0,
+              "std": 0.0
+            }
+          }
+        },
+        "planar_2link": {
+          "success_mean": 0.0,
+          "success_std": 0.0,
+          "seed_successes": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "critic_mean": 0.0633,
+          "critic_std": 0.0274,
+          "force_mean": 0.0,
+          "per_task": {
+            "reach_lift": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "push_goal": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "stack": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "sort_color": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "obstacle_clear": {
+              "mean": 0.0,
+              "std": 0.0
+            }
+          }
+        },
+        "bimanual_dual": {
+          "success_mean": 0.0,
+          "success_std": 0.0,
+          "seed_successes": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "critic_mean": 0.0633,
+          "critic_std": 0.0274,
+          "force_mean": 12.97,
+          "per_task": {
+            "reach_lift": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "push_goal": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "stack": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "sort_color": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "obstacle_clear": {
+              "mean": 0.0,
+              "std": 0.0
+            }
+          }
+        }
+      },
+      "source_success": 0.0,
+      "zeroshot_transfer_mean": 0.0,
+      "transfer_retention_ratio": 0.0
+    },
+    "sft_cap": {
+      "by_morphology": {
+        "arm_6dof": {
+          "success_mean": 0.8,
+          "success_std": 0.0,
+          "seed_successes": [
+            0.8,
+            0.8,
+            0.8
+          ],
+          "critic_mean": 0.8,
+          "critic_std": 0.0,
+          "force_mean": 11.41,
+          "per_task": {
+            "reach_lift": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "push_goal": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "stack": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "sort_color": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "obstacle_clear": {
+              "mean": 0.0,
+              "std": 0.0
+            }
+          }
+        },
+        "gantry_4dof": {
+          "success_mean": 0.8,
+          "success_std": 0.0,
+          "seed_successes": [
+            0.8,
+            0.8,
+            0.8
+          ],
+          "critic_mean": 0.8,
+          "critic_std": 0.0,
+          "force_mean": 10.9,
+          "per_task": {
+            "reach_lift": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "push_goal": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "stack": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "sort_color": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "obstacle_clear": {
+              "mean": 0.0,
+              "std": 0.0
+            }
+          }
+        },
+        "planar_2link": {
+          "success_mean": 0.8,
+          "success_std": 0.0,
+          "seed_successes": [
+            0.8,
+            0.8,
+            0.8
+          ],
+          "critic_mean": 0.8,
+          "critic_std": 0.0,
+          "force_mean": 10.85,
+          "per_task": {
+            "reach_lift": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "push_goal": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "stack": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "sort_color": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "obstacle_clear": {
+              "mean": 0.0,
+              "std": 0.0
+            }
+          }
+        },
+        "bimanual_dual": {
+          "success_mean": 0.8,
+          "success_std": 0.0,
+          "seed_successes": [
+            0.8,
+            0.8,
+            0.8
+          ],
+          "critic_mean": 0.8,
+          "critic_std": 0.0,
+          "force_mean": 12.63,
+          "per_task": {
+            "reach_lift": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "push_goal": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "stack": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "sort_color": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "obstacle_clear": {
+              "mean": 0.0,
+              "std": 0.0
+            }
+          }
+        }
+      },
+      "source_success": 0.8,
+      "zeroshot_transfer_mean": 0.8,
+      "transfer_retention_ratio": 1.0
+    },
+    "captain_priv_critic": {
+      "by_morphology": {
+        "arm_6dof": {
+          "success_mean": 0.8,
+          "success_std": 0.0,
+          "seed_successes": [
+            0.8,
+            0.8,
+            0.8
+          ],
+          "critic_mean": 0.8698,
+          "critic_std": 0.0446,
+          "force_mean": 29.95,
+          "per_task": {
+            "reach_lift": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "push_goal": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "stack": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "sort_color": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "obstacle_clear": {
+              "mean": 0.0,
+              "std": 0.0
+            }
+          }
+        },
+        "gantry_4dof": {
+          "success_mean": 0.8,
+          "success_std": 0.0,
+          "seed_successes": [
+            0.8,
+            0.8,
+            0.8
+          ],
+          "critic_mean": 0.8759,
+          "critic_std": 0.0486,
+          "force_mean": 16.09,
+          "per_task": {
+            "reach_lift": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "push_goal": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "stack": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "sort_color": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "obstacle_clear": {
+              "mean": 0.0,
+              "std": 0.0
+            }
+          }
+        },
+        "planar_2link": {
+          "success_mean": 0.8,
+          "success_std": 0.0,
+          "seed_successes": [
+            0.8,
+            0.8,
+            0.8
+          ],
+          "critic_mean": 0.8756,
+          "critic_std": 0.048,
+          "force_mean": 16.12,
+          "per_task": {
+            "reach_lift": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "push_goal": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "stack": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "sort_color": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "obstacle_clear": {
+              "mean": 0.0,
+              "std": 0.0
+            }
+          }
+        },
+        "bimanual_dual": {
+          "success_mean": 0.8,
+          "success_std": 0.0,
+          "seed_successes": [
+            0.8,
+            0.8,
+            0.8
+          ],
+          "critic_mean": 0.869,
+          "critic_std": 0.0507,
+          "force_mean": 25.02,
+          "per_task": {
+            "reach_lift": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "push_goal": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "stack": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "sort_color": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "obstacle_clear": {
+              "mean": 0.0,
+              "std": 0.0
+            }
+          }
+        }
+      },
+      "source_success": 0.8,
+      "zeroshot_transfer_mean": 0.8,
+      "transfer_retention_ratio": 1.0
+    }
+  },
+  "ablations": {
+    "binary_critic": {
+      "by_morphology": {
+        "arm_6dof": {
+          "success_mean": 0.8,
+          "success_std": 0.0,
+          "seed_successes": [
+            0.8,
+            0.8,
+            0.8
+          ],
+          "critic_mean": 0.8073,
+          "critic_std": 0.0127,
+          "force_mean": 12.36,
+          "per_task": {
+            "reach_lift": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "push_goal": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "stack": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "sort_color": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "obstacle_clear": {
+              "mean": 0.0,
+              "std": 0.0
+            }
+          }
+        },
+        "gantry_4dof": {
+          "success_mean": 0.8,
+          "success_std": 0.0,
+          "seed_successes": [
+            0.8,
+            0.8,
+            0.8
+          ],
+          "critic_mean": 0.8068,
+          "critic_std": 0.0117,
+          "force_mean": 11.82,
+          "per_task": {
+            "reach_lift": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "push_goal": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "stack": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "sort_color": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "obstacle_clear": {
+              "mean": 0.0,
+              "std": 0.0
+            }
+          }
+        },
+        "planar_2link": {
+          "success_mean": 0.8,
+          "success_std": 0.0,
+          "seed_successes": [
+            0.8,
+            0.8,
+            0.8
+          ],
+          "critic_mean": 0.807,
+          "critic_std": 0.0121,
+          "force_mean": 11.81,
+          "per_task": {
+            "reach_lift": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "push_goal": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "stack": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "sort_color": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "obstacle_clear": {
+              "mean": 0.0,
+              "std": 0.0
+            }
+          }
+        },
+        "bimanual_dual": {
+          "success_mean": 0.8,
+          "success_std": 0.0,
+          "seed_successes": [
+            0.8,
+            0.8,
+            0.8
+          ],
+          "critic_mean": 0.805,
+          "critic_std": 0.0086,
+          "force_mean": 13.61,
+          "per_task": {
+            "reach_lift": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "push_goal": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "stack": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "sort_color": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "obstacle_clear": {
+              "mean": 0.0,
+              "std": 0.0
+            }
+          }
+        }
+      },
+      "source_success": 0.8,
+      "zeroshot_transfer_mean": 0.8,
+      "transfer_retention_ratio": 1.0
+    },
+    "reduced_12_primitives": {
+      "by_morphology": {
+        "arm_6dof": {
+          "success_mean": 0.0733,
+          "success_std": 0.1102,
+          "seed_successes": [
+            0.2,
+            0.02,
+            0.0
+          ],
+          "critic_mean": 0.2537,
+          "critic_std": 0.061,
+          "force_mean": 7.29,
+          "per_task": {
+            "reach_lift": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "push_goal": {
+              "mean": 0.3667,
+              "std": 0.5508
+            },
+            "stack": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "sort_color": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "obstacle_clear": {
+              "mean": 0.0,
+              "std": 0.0
+            }
+          }
+        },
+        "gantry_4dof": {
+          "success_mean": 0.0667,
+          "success_std": 0.1155,
+          "seed_successes": [
+            0.2,
+            0.0,
+            0.0
+          ],
+          "critic_mean": 0.2391,
+          "critic_std": 0.0626,
+          "force_mean": 5.0,
+          "per_task": {
+            "reach_lift": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "push_goal": {
+              "mean": 0.3333,
+              "std": 0.5774
+            },
+            "stack": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "sort_color": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "obstacle_clear": {
+              "mean": 0.0,
+              "std": 0.0
+            }
+          }
+        },
+        "planar_2link": {
+          "success_mean": 0.0667,
+          "success_std": 0.1155,
+          "seed_successes": [
+            0.2,
+            0.0,
+            0.0
+          ],
+          "critic_mean": 0.2418,
+          "critic_std": 0.0615,
+          "force_mean": 4.77,
+          "per_task": {
+            "reach_lift": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "push_goal": {
+              "mean": 0.3333,
+              "std": 0.5774
+            },
+            "stack": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "sort_color": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "obstacle_clear": {
+              "mean": 0.0,
+              "std": 0.0
+            }
+          }
+        },
+        "bimanual_dual": {
+          "success_mean": 0.0867,
+          "success_std": 0.1026,
+          "seed_successes": [
+            0.2,
+            0.06,
+            0.0
+          ],
+          "critic_mean": 0.2493,
+          "critic_std": 0.0596,
+          "force_mean": 8.28,
+          "per_task": {
+            "reach_lift": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "push_goal": {
+              "mean": 0.4333,
+              "std": 0.5132
+            },
+            "stack": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "sort_color": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "obstacle_clear": {
+              "mean": 0.0,
+              "std": 0.0
+            }
+          }
+        }
+      },
+      "source_success": 0.0733,
+      "zeroshot_transfer_mean": 0.0734,
+      "transfer_retention_ratio": 1.0009
+    },
+    "k_rounds": {
+      "1": {
+        "by_morphology": {
+          "arm_6dof": {
+            "success_mean": 0.8,
+            "success_std": 0.0,
+            "seed_successes": [
+              0.8,
+              0.8,
+              0.8
+            ],
+            "critic_mean": 0.8697,
+            "critic_std": 0.0447,
+            "force_mean": 30.28,
+            "per_task": {
+              "reach_lift": {
+                "mean": 1.0,
+                "std": 0.0
+              },
+              "push_goal": {
+                "mean": 1.0,
+                "std": 0.0
+              },
+              "stack": {
+                "mean": 1.0,
+                "std": 0.0
+              },
+              "sort_color": {
+                "mean": 1.0,
+                "std": 0.0
+              },
+              "obstacle_clear": {
+                "mean": 0.0,
+                "std": 0.0
+              }
+            }
+          },
+          "gantry_4dof": {
+            "success_mean": 0.8,
+            "success_std": 0.0,
+            "seed_successes": [
+              0.8,
+              0.8,
+              0.8
+            ],
+            "critic_mean": 0.8773,
+            "critic_std": 0.0496,
+            "force_mean": 15.93,
+            "per_task": {
+              "reach_lift": {
+                "mean": 1.0,
+                "std": 0.0
+              },
+              "push_goal": {
+                "mean": 1.0,
+                "std": 0.0
+              },
+              "stack": {
+                "mean": 1.0,
+                "std": 0.0
+              },
+              "sort_color": {
+                "mean": 1.0,
+                "std": 0.0
+              },
+              "obstacle_clear": {
+                "mean": 0.0,
+                "std": 0.0
+              }
+            }
+          },
+          "planar_2link": {
+            "success_mean": 0.8,
+            "success_std": 0.0,
+            "seed_successes": [
+              0.8,
+              0.8,
+              0.8
+            ],
+            "critic_mean": 0.8757,
+            "critic_std": 0.048,
+            "force_mean": 16.11,
+            "per_task": {
+              "reach_lift": {
+                "mean": 1.0,
+                "std": 0.0
+              },
+              "push_goal": {
+                "mean": 1.0,
+                "std": 0.0
+              },
+              "stack": {
+                "mean": 1.0,
+                "std": 0.0
+              },
+              "sort_color": {
+                "mean": 1.0,
+                "std": 0.0
+              },
+              "obstacle_clear": {
+                "mean": 0.0,
+                "std": 0.0
+              }
+            }
+          },
+          "bimanual_dual": {
+            "success_mean": 0.8,
+            "success_std": 0.0,
+            "seed_successes": [
+              0.8,
+              0.8,
+              0.8
+            ],
+            "critic_mean": 0.8713,
+            "critic_std": 0.0494,
+            "force_mean": 25.02,
+            "per_task": {
+              "reach_lift": {
+                "mean": 1.0,
+                "std": 0.0
+              },
+              "push_goal": {
+                "mean": 1.0,
+                "std": 0.0
+              },
+              "stack": {
+                "mean": 1.0,
+                "std": 0.0
+              },
+              "sort_color": {
+                "mean": 1.0,
+                "std": 0.0
+              },
+              "obstacle_clear": {
+                "mean": 0.0,
+                "std": 0.0
+              }
+            }
+          }
+        },
+        "source_success": 0.8,
+        "zeroshot_transfer_mean": 0.8,
+        "transfer_retention_ratio": 1.0
+      },
+      "2": {
+        "by_morphology": {
+          "arm_6dof": {
+            "success_mean": 0.8,
+            "success_std": 0.0,
+            "seed_successes": [
+              0.8,
+              0.8,
+              0.8
+            ],
+            "critic_mean": 0.8698,
+            "critic_std": 0.0446,
+            "force_mean": 29.95,
+            "per_task": {
+              "reach_lift": {
+                "mean": 1.0,
+                "std": 0.0
+              },
+              "push_goal": {
+                "mean": 1.0,
+                "std": 0.0
+              },
+              "stack": {
+                "mean": 1.0,
+                "std": 0.0
+              },
+              "sort_color": {
+                "mean": 1.0,
+                "std": 0.0
+              },
+              "obstacle_clear": {
+                "mean": 0.0,
+                "std": 0.0
+              }
+            }
+          },
+          "gantry_4dof": {
+            "success_mean": 0.8,
+            "success_std": 0.0,
+            "seed_successes": [
+              0.8,
+              0.8,
+              0.8
+            ],
+            "critic_mean": 0.8759,
+            "critic_std": 0.0486,
+            "force_mean": 16.09,
+            "per_task": {
+              "reach_lift": {
+                "mean": 1.0,
+                "std": 0.0
+              },
+              "push_goal": {
+                "mean": 1.0,
+                "std": 0.0
+              },
+              "stack": {
+                "mean": 1.0,
+                "std": 0.0
+              },
+              "sort_color": {
+                "mean": 1.0,
+                "std": 0.0
+              },
+              "obstacle_clear": {
+                "mean": 0.0,
+                "std": 0.0
+              }
+            }
+          },
+          "planar_2link": {
+            "success_mean": 0.8,
+            "success_std": 0.0,
+            "seed_successes": [
+              0.8,
+              0.8,
+              0.8
+            ],
+            "critic_mean": 0.8756,
+            "critic_std": 0.048,
+            "force_mean": 16.12,
+            "per_task": {
+              "reach_lift": {
+                "mean": 1.0,
+                "std": 0.0
+              },
+              "push_goal": {
+                "mean": 1.0,
+                "std": 0.0
+              },
+              "stack": {
+                "mean": 1.0,
+                "std": 0.0
+              },
+              "sort_color": {
+                "mean": 1.0,
+                "std": 0.0
+              },
+              "obstacle_clear": {
+                "mean": 0.0,
+                "std": 0.0
+              }
+            }
+          },
+          "bimanual_dual": {
+            "success_mean": 0.8,
+            "success_std": 0.0,
+            "seed_successes": [
+              0.8,
+              0.8,
+              0.8
+            ],
+            "critic_mean": 0.869,
+            "critic_std": 0.0507,
+            "force_mean": 25.02,
+            "per_task": {
+              "reach_lift": {
+                "mean": 1.0,
+                "std": 0.0
+              },
+              "push_goal": {
+                "mean": 1.0,
+                "std": 0.0
+              },
+              "stack": {
+                "mean": 1.0,
+                "std": 0.0
+              },
+              "sort_color": {
+                "mean": 1.0,
+                "std": 0.0
+              },
+              "obstacle_clear": {
+                "mean": 0.0,
+                "std": 0.0
+              }
+            }
+          }
+        },
+        "source_success": 0.8,
+        "zeroshot_transfer_mean": 0.8,
+        "transfer_retention_ratio": 1.0
+      },
+      "3": {
+        "by_morphology": {
+          "arm_6dof": {
+            "success_mean": 0.8,
+            "success_std": 0.0,
+            "seed_successes": [
+              0.8,
+              0.8,
+              0.8
+            ],
+            "critic_mean": 0.8698,
+            "critic_std": 0.0446,
+            "force_mean": 29.95,
+            "per_task": {
+              "reach_lift": {
+                "mean": 1.0,
+                "std": 0.0
+              },
+              "push_goal": {
+                "mean": 1.0,
+                "std": 0.0
+              },
+              "stack": {
+                "mean": 1.0,
+                "std": 0.0
+              },
+              "sort_color": {
+                "mean": 1.0,
+                "std": 0.0
+              },
+              "obstacle_clear": {
+                "mean": 0.0,
+                "std": 0.0
+              }
+            }
+          },
+          "gantry_4dof": {
+            "success_mean": 0.8,
+            "success_std": 0.0,
+            "seed_successes": [
+              0.8,
+              0.8,
+              0.8
+            ],
+            "critic_mean": 0.8759,
+            "critic_std": 0.0486,
+            "force_mean": 16.09,
+            "per_task": {
+              "reach_lift": {
+                "mean": 1.0,
+                "std": 0.0
+              },
+              "push_goal": {
+                "mean": 1.0,
+                "std": 0.0
+              },
+              "stack": {
+                "mean": 1.0,
+                "std": 0.0
+              },
+              "sort_color": {
+                "mean": 1.0,
+                "std": 0.0
+              },
+              "obstacle_clear": {
+                "mean": 0.0,
+                "std": 0.0
+              }
+            }
+          },
+          "planar_2link": {
+            "success_mean": 0.8,
+            "success_std": 0.0,
+            "seed_successes": [
+              0.8,
+              0.8,
+              0.8
+            ],
+            "critic_mean": 0.8756,
+            "critic_std": 0.048,
+            "force_mean": 16.12,
+            "per_task": {
+              "reach_lift": {
+                "mean": 1.0,
+                "std": 0.0
+              },
+              "push_goal": {
+                "mean": 1.0,
+                "std": 0.0
+              },
+              "stack": {
+                "mean": 1.0,
+                "std": 0.0
+              },
+              "sort_color": {
+                "mean": 1.0,
+                "std": 0.0
+              },
+              "obstacle_clear": {
+                "mean": 0.0,
+                "std": 0.0
+              }
+            }
+          },
+          "bimanual_dual": {
+            "success_mean": 0.8,
+            "success_std": 0.0,
+            "seed_successes": [
+              0.8,
+              0.8,
+              0.8
+            ],
+            "critic_mean": 0.869,
+            "critic_std": 0.0507,
+            "force_mean": 25.02,
+            "per_task": {
+              "reach_lift": {
+                "mean": 1.0,
+                "std": 0.0
+              },
+              "push_goal": {
+                "mean": 1.0,
+                "std": 0.0
+              },
+              "stack": {
+                "mean": 1.0,
+                "std": 0.0
+              },
+              "sort_color": {
+                "mean": 1.0,
+                "std": 0.0
+              },
+              "obstacle_clear": {
+                "mean": 0.0,
+                "std": 0.0
+              }
+            }
+          }
+        },
+        "source_success": 0.8,
+        "zeroshot_transfer_mean": 0.8,
+        "transfer_retention_ratio": 1.0
+      }
+    }
+  },
+  "winning_programs": {
+    "reach_lift": "def run_policy(api):\n    info = api.perceive_obj(\"red_cube\")\n    if not info[\"exists\"]:\n        return\n    p = info[\"pos\"]\n    api.set_gripper(1.0)\n    api.move_above(\"red_cube\", clearance=0.12)\n    api.descend_to(p[2] + 0.002, speed=0.5)\n    api.set_gripper(0.0)\n    api.wait_settle(20)\n    if api.check_contact(\"red_cube\") or api.get_contact_force(\"red_cube\") > 0.1:\n        api.move_ee(p[0], p[1], 0.20, speed=0.7)\n    else:\n        api.move_ee(p[0], p[1], 0.20, speed=0.6)\n    api.wait_settle(15)",
+    "push_goal": "def run_policy(api):\n    p = api.get_obj_pose(\"blue_cube\")\n    g = api.get_goal_pose(\"green_goal\")\n    if api.measure_xy_dist(p, g) <= 0.04:\n        return\n    api.set_gripper(1.0)\n    api.move_above(\"blue_cube\", clearance=0.12)\n    api.descend_to(p[2] + 0.002, speed=0.5)\n    api.set_gripper(0.0)\n    api.wait_settle(20)\n    api.move_ee(p[0], p[1], 0.15, speed=0.7)\n    api.move_ee(g[0], g[1], 0.15, speed=0.8)\n    api.descend_to(0.032, speed=0.5)\n    api.set_gripper(1.0)\n    api.wait_settle(20)\n    api.move_ee_relative(0.0, 0.0, 0.10)",
+    "stack": "def run_policy(api):\n    r = api.get_obj_pose(\"red_cube\")\n    b = api.get_obj_pose(\"blue_cube\")\n    sz = api.get_obj_size(\"blue_cube\")\n    api.set_gripper(1.0)\n    api.move_above(\"red_cube\", clearance=0.12)\n    api.descend_to(r[2] + 0.002, speed=0.5)\n    api.set_gripper(0.0)\n    api.wait_settle(20)\n    api.move_ee(r[0], r[1], 0.16, speed=0.7)\n    api.move_ee(b[0], b[1], 0.16, speed=0.7)\n    api.descend_to(b[2] + sz[2] + 0.004, speed=0.5)\n    api.set_gripper(1.0)\n    api.wait_settle(20)\n    api.move_ee_relative(0.0, 0.0, 0.12)",
+    "sort_color": "def run_policy(api):\n    for obj_name in api.list_objects():\n        color = api.get_obj_color(obj_name)\n        zone = \"red_zone\" if color == \"red\" else \"blue_zone\"\n        p = api.get_obj_pose(obj_name)\n        g = api.get_goal_pose(zone)\n        if api.measure_xy_dist(p, g) <= 0.05:\n            continue\n        api.set_gripper(1.0)\n        api.move_above(obj_name, clearance=0.12)\n        api.descend_to(p[2] + 0.002, speed=0.5)\n        api.set_gripper(0.0)\n        api.wait_settle(20)\n        api.move_ee(p[0], p[1], 0.16, speed=0.7)\n        api.move_ee(g[0], g[1], 0.16, speed=0.8)\n        api.descend_to(0.032, speed=0.5)\n        api.set_gripper(1.0)\n        api.wait_settle(15)\n        api.move_ee_relative(0.0, 0.0, 0.10)",
+    "obstacle_clear": "def run_policy(api):\n    r = api.get_obj_pose(\"red_cube\")\n    g = api.get_goal_pose(\"green_goal\")\n    obs = api.check_obstacle_between(r, g, ignore=[\"red_cube\"])\n    if obs is not None:\n        obs_p = api.get_obj_pose(obs)\n        api.set_gripper(1.0)\n        api.move_above(obs, clearance=0.12)\n        api.descend_to(obs_p[2] + 0.002, speed=0.5)\n        api.set_gripper(0.0)\n        api.wait_settle(20)\n        api.move_ee(obs_p[0], obs_p[1], 0.18, speed=0.7)\n        api.descend_to(0.036, speed=0.5)\n        api.set_gripper(1.0)\n        api.wait_settle(15)\n        api.move_ee_relative(0.0, 0.0, 0.10)\n    api.set_gripper(1.0)\n    api.move_above(\"red_cube\", clearance=0.12)\n    api.descend_to(r[2] + 0.002, speed=0.5)\n    api.set_gripper(0.0)\n    api.wait_settle(20)\n    api.move_ee(r[0], r[1], 0.18, speed=0.7)\n    api.descend_to(0.036, speed=0.5)\n    api.set_gripper(1.0)\n    api.wait_settle(15)\n    api.move_ee_relative(0.0, 0.0, 0.10)"
+  },
+  "all_programs": {
+    "0": {
+      "zeroshot_llm_cap": {
+        "reach_lift": "def run_policy(api):\n    # Approach above 'red_cube'\n    target = api.get_goal_pose('red_cube')\n    api.move_above(target, clearance=0.05)\n    api.wait_settle()\n\n    # Descend to grasp the cube\n    api.move_descend_to(0.024)\n    api.set_gripper(0.0)\n    api.wait_settle(20)\n\n    # Lift the cube to at least z=0.18m above the table\n    api.move_above((target[0], target[1], 0.18), clearance=0.05)\n    api.set_gripper(1.0)\n    api.wait_settle()",
+        "push_goal": "def run_policy(api):\n    # Move blue_cube to within 0.055m XY of green_goal\n    goal_pose = api.get_goal_pose('green_goal')\n    blue_pose = api.get_ee_pose()\n    \n    if api.measure_xy_dist(blue_pose[:2], goal_pose[:2]) > 0.055:\n        dx = goal_pose[0] - blue_pose[0]\n        dy = goal_pose[1] - blue_pose[1]\n        api.move_ee_relative(dx, dy, 0.0, speed=1.0)\n    \n    # Descend to a stable position on the table\n    api.descend_to(0.032, speed=0.6)\n    \n    # Close gripper and wait for it to settle\n    api.set_gripper(0.0)\n    api.wait_settle(20)\n    \n    # Push blue_cube onto green_goal\n    api.move_ee_relative(0.0, 0.0, 0.024, speed=1.0)\n    \n    # Open gripper\n    api.set_gripper(1.0)\n    api.wait_settle(20)",
+        "stack": "def run_policy(api):\n    # Move to above the blue cube\n    api.move_above('blue_cube')\n    \n    # Open the gripper\n    api.set_gripper(1.0)\n    api.wait_settle()\n    \n    # Check if there's an obstacle between the gripper and the red cube\n    obstacle = api.check_obstacle_between(api.get_ee_pose(), api.get_goal_pose('red_cube'))\n    if obstacle:\n        print(f\"Obstacle detected: {obstacle}\")\n        return False\n    \n    # Move to pick up the red cube\n    api.move_ee_relative(0, 0, -0.044, speed=0.6)\n    \n    # Close the gripper\n    api.set_gripper(0.0)\n    api.wait_settle(20)\n    \n    # Move above the blue cube again to place the red cube\n    api.move_above('blue_cube')\n    \n    # Move to place the red cube on top of the blue cube\n    api.move_ee_relative(0, 0, 0.048, speed=0.6)\n    \n    # Open the gripper again\n    api.set_gripper(1.0)\n    api.wait_settle()\n    \n    # Retreat home\n    api.retreat_home()\n    \n    return True",
+        "sort_color": "def run_policy(api):\n    # Move red_cube to red_zone\n    api.move_above('red_zone')\n    api.set_gripper(0.0)\n    api.wait_settle()\n    api.move_above('red_cube', z=0.024)\n    api.set_gripper(1.0)\n    api.wait_settle()\n\n    # Move blue_cube to blue_zone\n    api.move_above('blue_zone')\n    api.set_gripper(0.0)\n    api.wait_settle()\n    api.move_above('blue_cube', z=0.024)\n    api.set_gripper(1.0)\n    api.wait_settle()",
+        "obstacle_clear": "def run_policy(api):\n    # Move yellow_obstacle out of the way\n    yellow_pose = api.get_obj_pose('yellow_obstacle')\n    if yellow_pose[1] > 0.14 or yellow_pose[1] < -0.14:\n        return True\n    \n    yellow_goal = api.get_goal_pose('yellow_obstacle')\n    yellow_target = (yellow_goal[0], 0.14, yellow_goal[2]) if yellow_pose[1] < -0.14 else (yellow_goal[0], -0.14, yellow_goal[2])\n    api.move_ee_relative(0, 0.14, 0, speed=1.0)\n    \n    # Move red_cube into green_goal\n    red_pose = api.get_obj_pose('red_cube')\n    red_goal = api.get_goal_pose('red_cube')\n    red_target = (red_goal[0], red_goal[1], red_goal[2] + 0.048)\n    \n    while not api.is_within_reach(*red_target):\n        api.move_ee_relative(0, 0.01, 0, speed=0.5)\n    \n    api.set_gripper(0.0)\n    api.wait_settle(20)\n    api.move_ee_relative(0, 0.01, 0, speed=0.5)\n    api.set_gripper(1.0)\n    api.wait_settle(20)\n    \n    return True"
+      },
+      "sft_cap": {
+        "reach_lift": "def run_policy(api):\n    info = api.perceive_obj(\"red_cube\")\n    if not info[\"exists\"]:\n        return\n    p = info[\"pos\"]\n    api.set_gripper(1.0)\n    api.move_above(\"red_cube\", clearance=0.12)\n    api.descend_to(p[2] + 0.002, speed=0.5)\n    api.set_gripper(0.0)\n    api.wait_settle(20)\n    if api.check_contact(\"red_cube\") or api.get_contact_force(\"red_cube\") > 0.1:\n        api.move_ee(p[0], p[1], 0.20, speed=0.7)\n    else:\n        api.move_ee(p[0], p[1], 0.20, speed=0.6)\n    api.wait_settle(15)",
+        "push_goal": "def run_policy(api):\n    p = api.get_obj_pose(\"blue_cube\")\n    g = api.get_goal_pose(\"green_goal\")\n    if api.measure_xy_dist(p, g) <= 0.055:\n        return\n    api.set_gripper(1.0)\n    api.move_above(\"blue_cube\", clearance=0.12)\n    api.descend_to(p[2] + 0.002, speed=0.5)\n    api.set_gripper(0.0)\n    api.wait_settle(20)\n    api.move_ee(p[0], p[1], 0.16, speed=0.7)\n    api.move_ee(g[0], g[1], 0.16, speed=0.7)\n    api.descend_to(g[2] + 0.048, speed=0.45)\n    api.set_gripper(1.0)\n    api.wait_settle(15)\n    api.move_ee_relative(0.0, 0.0, 0.11)",
+        "stack": "def run_policy(api):\n    r = api.get_obj_pose(\"red_cube\")\n    b = api.get_obj_pose(\"blue_cube\")\n    sz = api.get_obj_size(\"blue_cube\")\n    api.set_gripper(1.0)\n    api.move_above(\"red_cube\", clearance=0.12)\n    api.descend_to(r[2] + 0.002, speed=0.5)\n    api.set_gripper(0.0)\n    api.wait_settle(20)\n    api.move_ee(r[0], r[1], 0.16, speed=0.7)\n    api.move_ee(b[0], b[1], 0.16, speed=0.7)\n    api.descend_to(b[2] + sz[2] + 0.004, speed=0.45)\n    api.set_gripper(1.0)\n    api.wait_settle(15)\n    api.move_ee_relative(0.0, 0.0, 0.12)",
+        "sort_color": "def run_policy(api):\n    for obj in api.list_objects():\n        color = api.get_obj_color(obj)\n        zone = \"red_zone\" if color == \"red\" else \"blue_zone\"\n        p = api.get_obj_pose(obj)\n        g = api.get_goal_pose(zone)\n        if api.measure_xy_dist(p, g) <= 0.05:\n            continue\n        api.set_gripper(1.0)\n        api.move_above(obj, clearance=0.12)\n        api.descend_to(p[2] + 0.002, speed=0.5)\n        api.set_gripper(0.0)\n        api.wait_settle(20)\n        api.move_ee(p[0], p[1], 0.16, speed=0.7)\n        api.move_ee(g[0], g[1], 0.16, speed=0.8)\n        api.descend_to(0.032, speed=0.5)\n        api.set_gripper(1.0)\n        api.wait_settle(15)\n        api.move_ee_relative(0.0, 0.0, 0.10)",
+        "obstacle_clear": "def run_policy(api):\n    r = api.get_obj_pose(\"red_cube\")\n    g = api.get_goal_pose(\"green_goal\")\n    obs = api.check_obstacle_between(r, g, ignore=[\"red_cube\"])\n    if obs is None:\n        obs = \"yellow_obstacle\"\n    op = api.get_obj_pose(obs)\n    api.set_gripper(1.0)\n    api.move_above(obs, clearance=0.12)\n    api.descend_to(op[2] + 0.002, speed=0.5)\n    api.set_gripper(0.0)\n    api.wait_settle(20)\n    api.move_ee(op[0], op[1], 0.16, speed=0.7)\n    api.move_ee(0.0, 0.16, 0.16, speed=0.8)\n    api.descend_to(0.034, speed=0.5)\n    api.set_gripper(1.0)\n    api.wait_settle(15)\n    api.move_ee_relative(0.0, 0.0, 0.11)\n\n    r = api.get_obj_pose(\"red_cube\")\n    api.move_above(\"red_cube\", clearance=0.12)\n    api.descend_to(r[2] + 0.002, speed=0.5)\n    api.set_gripper(0.0)\n    api.wait_settle(20)\n    api.move_ee(r[0], r[1], 0.16, speed=0.7)\n    api.move_ee(0.0, 0.16, 0.16, speed=0.8)\n    api.descend_to(0.034,"
+      },
+      "captain_priv_critic": {
+        "reach_lift": "def run_policy(api):\n    info = api.perceive_obj(\"red_cube\")\n    if not info[\"exists\"]:\n        return\n    p = info[\"pos\"]\n    api.set_gripper(1.0)\n    api.move_above(\"red_cube\", clearance=0.12)\n    api.descend_to(p[2] + 0.002, speed=0.5)\n    api.set_gripper(0.0)\n    api.wait_settle(20)\n    if api.check_contact(\"red_cube\") or api.get_contact_force(\"red_cube\") > 0.1:\n        api.move_ee(p[0], p[1], 0.20, speed=0.7)\n    else:\n        api.move_ee(p[0], p[1], 0.20, speed=0.6)\n    api.wait_settle(15)",
+        "push_goal": "def run_policy(api):\n    p = api.get_obj_pose(\"blue_cube\")\n    g = api.get_goal_pose(\"green_goal\")\n    if api.measure_xy_dist(p, g) <= 0.04:\n        return\n    api.set_gripper(1.0)\n    api.move_above(\"blue_cube\", clearance=0.12)\n    api.descend_to(p[2] + 0.002, speed=0.5)\n    api.set_gripper(0.0)\n    api.wait_settle(20)\n    api.move_ee(p[0], p[1], 0.15, speed=0.7)\n    api.move_ee(g[0], g[1], 0.15, speed=0.8)\n    api.descend_to(0.032, speed=0.5)\n    api.set_gripper(1.0)\n    api.wait_settle(20)\n    api.move_ee_relative(0.0, 0.0, 0.10)",
+        "stack": "def run_policy(api):\n    r = api.get_obj_pose(\"red_cube\")\n    b = api.get_obj_pose(\"blue_cube\")\n    sz = api.get_obj_size(\"blue_cube\")\n    api.set_gripper(1.0)\n    api.move_above(\"red_cube\", clearance=0.12)\n    api.descend_to(r[2] + 0.002, speed=0.5)\n    api.set_gripper(0.0)\n    api.wait_settle(20)\n    api.move_ee(r[0], r[1], 0.16, speed=0.7)\n    api.move_ee(b[0], b[1], 0.16, speed=0.7)\n    api.descend_to(b[2] + sz[2] + 0.004, speed=0.5)\n    api.set_gripper(1.0)\n    api.wait_settle(20)\n    api.move_ee_relative(0.0, 0.0, 0.12)",
+        "sort_color": "def run_policy(api):\n    for obj_name in api.list_objects():\n        color = api.get_obj_color(obj_name)\n        zone = \"red_zone\" if color == \"red\" else \"blue_zone\"\n        p = api.get_obj_pose(obj_name)\n        g = api.get_goal_pose(zone)\n        if api.measure_xy_dist(p, g) <= 0.05:\n            continue\n        api.set_gripper(1.0)\n        api.move_above(obj_name, clearance=0.12)\n        api.descend_to(p[2] + 0.002, speed=0.5)\n        api.set_gripper(0.0)\n        api.wait_settle(20)\n        api.move_ee(p[0], p[1], 0.16, speed=0.7)\n        api.move_ee(g[0], g[1], 0.16, speed=0.8)\n        api.descend_to(0.032, speed=0.5)\n        api.set_gripper(1.0)\n        api.wait_settle(15)\n        api.move_ee_relative(0.0, 0.0, 0.10)",
+        "obstacle_clear": "def run_policy(api):\n    r = api.get_obj_pose(\"red_cube\")\n    g = api.get_goal_pose(\"green_goal\")\n    obs = api.check_obstacle_between(r, g, ignore=[\"red_cube\"])\n    if obs is not None:\n        obs_p = api.get_obj_pose(obs)\n        api.set_gripper(1.0)\n        api.move_above(obs, clearance=0.12)\n        api.descend_to(obs_p[2] + 0.002, speed=0.5)\n        api.set_gripper(0.0)\n        api.wait_settle(20)\n        api.move_ee(obs_p[0], obs_p[1], 0.18, speed=0.7)\n        api.descend_to(0.036, speed=0.5)\n        api.set_gripper(1.0)\n        api.wait_settle(15)\n        api.move_ee_relative(0.0, 0.0, 0.10)\n    api.set_gripper(1.0)\n    api.move_above(\"red_cube\", clearance=0.12)\n    api.descend_to(r[2] + 0.002, speed=0.5)\n    api.set_gripper(0.0)\n    api.wait_settle(20)\n    api.move_ee(r[0], r[1], 0.18, speed=0.7)\n    api.descend_to(0.036, speed=0.5)\n    api.set_gripper(1.0)\n    api.wait_settle(15)\n    api.move_ee_relative(0.0, 0.0, 0.10)"
+      }
+    },
+    "1": {
+      "zeroshot_llm_cap": {
+        "reach_lift": "def run_policy(api):\n    # Step 1: Find the red cube\n    red_cube = api.perceive_obj('red_cube')\n    if not red_cube['exists']:\n        print(\"Red cube not found.\")\n        return False\n    \n    # Step 2: Approach above the red cube\n    move_above(red_cube['name'])\n    \n    # Step 3: Descend to grasp the red cube\n    reliable_grasp_height = 0.024\n    descend_to(reliable_grasp_height)\n    \n    # Step 4: Open the gripper and wait for settle\n    api.set_gripper(1.0)\n    api.wait_settle(20)\n    \n    # Step 5: Grasp the red cube securely\n    api.set_gripper(0.0)\n    api.wait_settle(20)\n    \n    # Step 6: Lift the red cube to at least z=0.18m above the table\n    target_z = 0.18\n    move_above((red_cube['name'], target_z))\n    \n    return True",
+        "push_goal": "def run_policy(api):\n    # Check if blue_cube exists\n    if not api.perceive_obj('blue_cube')['exists']:\n        print(\"Error: Blue cube does not exist.\")\n        return False\n    \n    # Check if green_goal exists\n    if not api.perceive_obj('green_goal')['exists']:\n        print(\"Error: Green goal does not exist.\")\n        return False\n    \n    # Get the pose of blue_cube\n    blue_cube_pose = api.get_obj_pose('blue_cube')\n    \n    # Check if blue_cube is within reach\n    if not api.is_within_reach(blue_cube_pose[0], blue_cube_pose[1], 0.055):\n        print(\"Error: Blue cube is not within reach.\")\n        return False\n    \n    # Move to a position slightly above the blue_cube\n    api.move_above('blue_cube', clearance=0.12)\n    \n    # Open the gripper\n    api.set_gripper(1.0)\n    api.wait_settle(20)\n    \n    # Move to the green_goal\n    api.move_above('green_goal')\n    \n    # Close the gripper\n    api.set_gripper(0.0)\n    api.wait_settle(20)\n    \n    # Push the blue_cube into the green_goal\n    api.move_ee_relative(0, 0, -0.055, speed=1.0)\n    \n    # Wait for the blue_cube to settle\n    api.wait_settle(20)\n    \n    # Descend to the table\n    api.descend_to(0.0)\n    \n    # Check if the blue_cube is resting on the table\n    if not api.is_within_reach(blue_cube_pose[0], blue_cube_pose[1], 0.01):\n        print(\"Error: Blue cube is",
+        "stack": "def run_policy(api):\n    # Pick up red_cube\n    api.move_ee_relative(0, 0, 0.01, speed=0.8)\n    api.set_gripper(0.0)\n    api.wait_settle(steps=20)\n\n    # Descend to place height\n    api.descend_to(api.get_goal_pose('blue_cube') + (0, 0, 0.048))\n\n    # Move EE over blue_cube\n    api.move_ee_relative(0, 0, 0.01, speed=0.8)\n    api.set_gripper(1.0)\n\n    # Wait for gripper to settle\n    api.wait_settle(steps=20)\n\n    # Stack red_cube\n    api.move_ee_relative(0, 0, 0.024, speed=0.8)\n    api.set_gripper(0.0)\n    api.wait_settle(steps=20)\n\n    # Retreat upward\n    api.retreat_home()",
+        "sort_color": "def run_policy(api):\n    # Check if all required objects are present\n    if 'red_cube' not in api.list_objects() or 'blue_cube' not in api.list_objects():\n        print(\"Error: Missing required objects.\")\n        return False\n    \n    # Move to the red_cube's initial position\n    api.move_ee_relative(-0.3, 0.0, 0.0, speed=1.0)\n    api.wait_settle(steps=25)\n    \n    # Descend to the reliable grasp height\n    api.descend_to(0.024, speed=0.6)\n    api.wait_settle(steps=25)\n    \n    # Set gripper to open\n    api.set_gripper(1.0)\n    api.wait_settle(steps=25)\n    \n    # Move to the red_cube\n    api.move_ee_relative(-0.1, 0.0, 0.0, speed=1.0)\n    api.wait_settle(steps=25)\n    \n    # Check if the red_cube is within reach\n    if api.is_within_reach(0.24, 0.0, 0.024):\n        # Descend to the reliable grasp height\n        api.descend_to(0.024, speed=0.6)\n        api.wait_settle(steps=25)\n        \n        # Set gripper to closed\n        api.set_gripper(0.0)\n        api.wait_settle(steps=25)\n        \n        # Move to the red_zone\n        api.move_ee_relative(0.1, 0.0, 0.0, speed=1.0)\n        api.wait_settle(steps=25)\n        \n        # Descend to the reliable place height\n        api.desc",
+        "obstacle_clear": "def run_policy(api):\n    # Check if yellow_obstacle exists and is within reach\n    yellow_pos = api.get_obj_pose('yellow_obstacle')\n    if not yellow_pos['exists']:\n        print(\"Yellow obstacle does not exist.\")\n        return\n    \n    # Move yellow_obstacle away from the corridor\n    target_y = 0.14 if yellow_pos['pos'][1] > 0.14 else -0.14\n    api.move_ee_relative(0, target_y - yellow_pos['pos'][1], 0, speed=0.8)\n    \n    # Wait for the obstacle to settle\n    api.wait_settle(steps=25)\n    \n    # Move red_cube to the position directly above the goal\n    red_pos = api.get_obj_pose('red_cube')\n    goal_pos = api.get_goal_pose('green_goal')\n    api.move_ee_relative(0, 0, goal_pos[2] - red_pos[2], speed=0.8)\n    \n    # Wait for the robot to settle\n    api.wait_settle(steps=25)\n    \n    # Open gripper and move to the goal\n    api.set_gripper(1.0)\n    api.move_ee_relative(0, 0, 0.048, speed=0.8)\n    \n    # Wait for the robot to settle\n    api.wait_settle(steps=25)\n    \n    # Close gripper and move to the goal\n    api.set_gripper(0.0)\n    api.move_ee_relative(0, 0, 0.048, speed=0.8)\n    \n    # Wait for the robot to settle\n    api.wait_settle(steps=25)"
+      },
+      "sft_cap": {
+        "reach_lift": "def run_policy(api):\n    info = api.perceive_obj(\"red_cube\")\n    if not info[\"exists\"]:\n        return\n    p = info[\"pos\"]\n    api.set_gripper(1.0)\n    api.move_above(\"red_cube\", clearance=0.12)\n    api.descend_to(p[2] + 0.002, speed=0.5)\n    api.set_gripper(0.0)\n    api.wait_settle(20)\n    if api.check_contact(\"red_cube\") or api.get_contact_force(\"red_cube\") > 0.1:\n        api.move_ee(p[0], p[1], 0.20, speed=0.7)\n    else:\n        api.move_ee(p[0], p[1], 0.20, speed=0.6)\n    api.wait_settle(15)",
+        "push_goal": "def run_policy(api):\n    p = api.get_obj_pose(\"blue_cube\")\n    g = api.get_goal_pose(\"green_goal\")\n    if api.measure_xy_dist(p, g) <= 0.04:\n        return\n    api.set_gripper(1.0)\n    api.move_above(\"blue_cube\", clearance=0.12)\n    api.descend_to(p[2] + 0.002, speed=0.5)\n    api.set_gripper(0.0)\n    api.wait_settle(20)\n    api.move_ee(p[0], p[1], 0.15, speed=0.7)\n    api.move_ee(g[0], g[1], 0.15, speed=0.8)\n    api.descend_to(0.032, speed=0.5)\n    api.set_gripper(1.0)\n    api.wait_settle(15)\n    api.move_ee_relative(0.0, 0.0, 0.10)",
+        "stack": "def run_policy(api):\n    r = api.get_obj_pose(\"red_cube\")\n    b = api.get_obj_pose(\"blue_cube\")\n    sz = api.get_obj_size(\"blue_cube\")\n    api.set_gripper(1.0)\n    api.move_above(\"red_cube\", clearance=0.12)\n    api.descend_to(r[2] + 0.002, speed=0.5)\n    api.set_gripper(0.0)\n    api.wait_settle(20)\n    api.move_ee(r[0], r[1], 0.16, speed=0.7)\n    api.move_ee(b[0], b[1], 0.16, speed=0.7)\n    api.descend_to(b[2] + sz[2] + 0.004, speed=0.45)\n    api.set_gripper(1.0)\n    api.wait_settle(20)\n    api.move_ee_relative(0.0, 0.0, 0.12)",
+        "sort_color": "def run_policy(api):\n    for obj_name in api.list_objects():\n        color = api.get_obj_color(obj_name)\n        zone = \"red_zone\" if color == \"red\" else \"blue_zone\"\n        p = api.get_obj_pose(obj_name)\n        g = api.get_goal_pose(zone)\n        if api.measure_xy_dist(p, g) <= 0.05:\n            continue\n        api.set_gripper(1.0)\n        api.move_above(obj_name, clearance=0.12)\n        api.descend_to(p[2] + 0.002, speed=0.5)\n        api.set_gripper(0.0)\n        api.wait_settle(20)\n        api.move_ee(p[0], p[1], 0.16, speed=0.7)\n        api.move_ee(g[0], g[1], 0.16, speed=0.8)\n        api.descend_to(0.032, speed=0.5)\n        api.set_gripper(1.0)\n        api.wait_settle(15)\n        api.move_ee_relative(0.0, 0.0, 0.10)",
+        "obstacle_clear": "def run_policy(api):\n    r = api.get_obj_pose(\"red_cube\")\n    g = api.get_goal_pose(\"green_goal\")\n    obs = api.check_obstacle_between(r, g, ignore=[\"red_cube\"])\n    if obs is None:\n        obs = \"yellow_obstacle\"\n    op = api.get_obj_pose(obs)\n    api.set_gripper(1.0)\n    api.move_above(obs, clearance=0.12)\n    api.descend_to(op[2] + 0.002, speed=0.5)\n    api.set_gripper(0.0)\n    api.wait_settle(20)\n    api.move_ee(op[0], op[1], 0.16, speed=0.7)\n    api.move_ee(0.0, 0.16, 0.16, speed=0.8)\n    api.descend_to(0.034, speed=0.5)\n    api.set_gripper(1.0)\n    api.wait_settle(15)\n    api.move_ee_relative(0.0, 0.0, 0.11)\n\n    r = api.get_obj_pose(\"red_cube\")\n    api.move_above(\"red_cube\", clearance=0.12)\n    api.descend_to(r[2] + 0.002, speed=0.5)\n    api.set_gripper(0.0)\n    api.wait_settle(20)\n    api.move_ee(r[0], r[1], 0.16, speed=0.7)\n    api.move_ee(0.0, 0.16, 0.16, speed=0.8)\n    api.descend_to(0.034,"
+      },
+      "captain_priv_critic": {
+        "reach_lift": "def run_policy(api):\n    info = api.perceive_obj(\"red_cube\")\n    if not info[\"exists\"]:\n        return\n    p = info[\"pos\"]\n    api.set_gripper(1.0)\n    api.move_above(\"red_cube\", clearance=0.12)\n    api.descend_to(p[2] + 0.002, speed=0.5)\n    api.set_gripper(0.0)\n    api.wait_settle(20)\n    if api.check_contact(\"red_cube\") or api.get_contact_force(\"red_cube\") > 0.1:\n        api.move_ee(p[0], p[1], 0.20, speed=0.7)\n    else:\n        api.move_ee(p[0], p[1], 0.20, speed=0.6)\n    api.wait_settle(15)",
+        "push_goal": "def run_policy(api):\n    p = api.get_obj_pose(\"blue_cube\")\n    g = api.get_goal_pose(\"green_goal\")\n    if api.measure_xy_dist(p, g) <= 0.04:\n        return\n    api.set_gripper(1.0)\n    api.move_above(\"blue_cube\", clearance=0.12)\n    api.descend_to(p[2] + 0.002, speed=0.5)\n    api.set_gripper(0.0)\n    api.wait_settle(20)\n    api.move_ee(p[0], p[1], 0.16, speed=0.7)\n    api.move_ee(g[0], g[1], 0.16, speed=0.7)\n    api.descend_to(0.032, speed=0.5)\n    api.set_gripper(1.0)\n    api.wait_settle(15)\n    api.move_ee_relative(0.0, 0.0, 0.11)",
+        "stack": "def run_policy(api):\n    r = api.get_obj_pose(\"red_cube\")\n    b = api.get_obj_pose(\"blue_cube\")\n    sz = api.get_obj_size(\"blue_cube\")\n    api.set_gripper(1.0)\n    api.move_above(\"red_cube\", clearance=0.12)\n    api.descend_to(r[2] + 0.002, speed=0.5)\n    api.set_gripper(0.0)\n    api.wait_settle(20)\n    api.move_ee(r[0], r[1], 0.16, speed=0.7)\n    api.move_ee(b[0], b[1], 0.16, speed=0.7)\n    api.descend_to(b[2] + sz[2] + 0.004, speed=0.45)\n    api.set_gripper(1.0)\n    api.wait_settle(15)\n    api.move_ee_relative(0.0, 0.0, 0.11)",
+        "sort_color": "def run_policy(api):\n    for obj_name in api.list_objects():\n        color = api.get_obj_color(obj_name)\n        zone = \"red_zone\" if color == \"red\" else \"blue_zone\"\n        p = api.get_obj_pose(obj_name)\n        g = api.get_goal_pose(zone)\n        if api.measure_xy_dist(p, g) <= 0.05:\n            continue\n        api.set_gripper(1.0)\n        api.move_above(obj_name, clearance=0.12)\n        api.descend_to(p[2] + 0.002, speed=0.5)\n        api.set_gripper(0.0)\n        api.wait_settle(20)\n        api.move_ee(p[0], p[1], 0.16, speed=0.7)\n        api.move_ee(g[0], g[1], 0.16, speed=0.7)\n        api.descend_to(0.032, speed=0.5)\n        api.set_gripper(1.0)\n        api.wait_settle(15)\n        api.move_ee_relative(0.0, 0.0, 0.11)",
+        "obstacle_clear": "def run_policy(api):\n    r = api.get_obj_pose(\"red_cube\")\n    g = api.get_goal_pose(\"green_goal\")\n    obs = api.check_obstacle_between(r, g, ignore=[\"red_cube\"])\n    if obs is not None:\n        obs_p = api.get_obj_pose(obs)\n        api.set_gripper(1.0)\n        api.move_above(obs, clearance=0.12)\n        api.descend_to(obs_p[2] + 0.002, speed=0.5)\n        api.set_gripper(0.0)\n        api.wait_settle(15)\n        api.move_ee(obs_p[0], obs_p[1], 0.16, speed=0.8)\n    api.move_above(\"red_cube\", clearance=0.12)\n    api.descend_to(r[2] + 0.002, speed=0.5)\n    api.set_gripper(1.0)\n    api.wait_settle(15)\n    api.move_ee(r[0], r[1], 0.16, speed=0.8)\n    api.descend_to(0.032, speed=0.5)\n    api.set_gripper(0.0)\n    api.wait_settle(20)\n    api.move_ee_relative(0.0, 0.16, 0.0)"
+      }
+    },
+    "2": {
+      "zeroshot_llm_cap": {
+        "reach_lift": "def run_policy(api):\n    # Find the red_cube object\n    red_cube = api.list_objects()[0]  # Assuming there's only one red_cube\n    \n    # Move the end-effector above the red_cube\n    api.move_above(red_cube, clearance=0.05)\n    \n    # Descend to grasp the red_cube securely\n    api.set_gripper(0.0)  # Close the gripper\n    api.wait_settle(steps=20)  # Wait for the gripper to settle\n    api.move_above(red_cube, clearance=0.02)  # Adjust clearance for grasping\n    api.move_ee_relative(0, 0, -0.044, speed=1.0)  # Lower the end-effector to grasp height\n    api.set_gripper(1.0)  # Open the gripper\n    api.wait_settle(steps=20)  # Wait for the gripper to settle\n    \n    # Lift the red_cube to at least z=0.18m above the table\n    api.move_above('table', clearance=0.05)  # Move above the table\n    api.move_ee_relative(0, 0, 0.056, speed=1.0)  # Lift the end-effector above the red_cube\n    api.set_gripper(0.0)  # Close the gripper\n    api.wait_settle(steps=20)  # Wait for the gripper to settle\n    api.move_above('table', clearance=0.05)  # Move above the table\n    api.move_ee_relative(0, 0, 0.048, speed=1.0)  # Raise the end-effector to the desired height",
+        "push_goal": "def run_policy(api):\n    # Move blue_cube to the goal zone\n    api.move_ee_relative(0, 0, -0.055, speed=1.0)  # Move back slightly\n    api.wait_settle(25)\n\n    # Check if the blue_cube is within reach of the green_goal\n    if api.is_within_reach(*api.get_goal_pose('green_goal')):\n        api.move_ee_relative(0, 0, 0.055, speed=1.0)  # Move forward\n        api.wait_settle(25)\n        api.set_gripper(1.0)  # Open the gripper\n        api.wait_settle(20)\n        api.move_ee_relative(0, 0, -0.024, speed=1.0)  # Descend to the grasp height\n        api.wait_settle(25)\n        api.set_gripper(0.0)  # Close the gripper\n        api.wait_settle(20)\n        api.move_above('green_goal', clearance=0.12)  # Move above the green_goal\n        api.wait_settle(25)\n        api.set_gripper(1.0)  # Open the gripper again\n        api.wait_settle(20)\n        api.move_above('green_goal', clearance=0.12)  # Move above the green_goal again\n        api.wait_settle(25)\n        api.set_gripper(0.0)  # Close the gripper\n        api.wait_settle(20)\n        api.move_above('green_goal', clearance=0.12)  # Move above the green_goal again\n        api.wait_settle(25)\n        api.set_gripper(",
+        "stack": "def run_policy(api):\n    # Move to the goal zone\n    api.move_above('stack_base')\n\n    # Check if red_cube is within reach\n    if not api.is_within_reach(*api.get_obj_pose('red_cube')):\n        raise ValueError(\"Red cube is not within reach.\")\n\n    # Open gripper to prepare for pickup\n    api.set_gripper(1.0)\n    api.wait_settle(25)\n\n    # Move to pick up red_cube\n    api.move_ee_relative(0.0, 0.0, 0.024, speed=1.0)\n\n    # Close gripper to pick up red_cube\n    api.set_gripper(0.0)\n    api.wait_settle(20)\n\n    # Check if blue_cube is within reach\n    if not api.is_within_reach(*api.get_obj_pose('blue_cube')):\n        raise ValueError(\"Blue cube is not within reach.\")\n\n    # Move to the position above blue_cube\n    api.move_ee_relative(0.0, 0.0, 0.032, speed=1.0)\n\n    # Open gripper to prepare for placing red_cube\n    api.set_gripper(1.0)\n    api.wait_settle(25)\n\n    # Move to the position directly above blue_cube\n    api.move_ee_relative(0.0, 0.0, 0.048, speed=1.0)\n\n    # Place red_cube on top of blue_cube\n    api.set_gripper(0.0)\n    api.wait_settle(20)\n\n    # Move back to the initial position\n    api.move_above('stack_base')\n\n    # Retreat home\n    api.retreat_home()",
+        "sort_color": "def run_policy(api):\n    def move_to_goal(goal_name, color):\n        goal_pose = api.get_goal_pose(goal_name)\n        api.move_ee(goal_pose[0], goal_pose[1], goal_pose[2], speed=1.0)\n        api.wait_settle(steps=25)\n        api.set_gripper(0.0)\n        api.wait_settle(steps=20)\n        api.move_above(goal_name, clearance=0.12)\n        api.set_gripper(1.0)\n\n    def check_grasp():\n        return api.get_gripper_state() == 0.0\n\n    def place_cube(cube_name, goal_name):\n        cube_pose = api.get_obj_pose(cube_name)\n        api.move_ee(cube_pose[0], cube_pose[1], cube_pose[2] + 0.048, speed=1.0)\n        api.wait_settle(steps=25)\n        api.set_gripper(0.0)\n        api.wait_settle(steps=20)\n        api.move_above(goal_name, clearance=0.12)\n        api.set_gripper(1.0)\n\n    red_cube_pos = api.get_obj_pose('red_cube')\n    blue_cube_pos = api.get_obj_pose('blue_cube')\n\n    if red_cube_pos[2] < 0.022:\n        api.move_ee(red_cube_pos[0], red_cube_pos[1], 0.024, speed=1.0)\n        api.wait_settle(steps=25)\n        api.set_gripper(0.0)\n        api.wait_settle(steps=20)\n        api.move_above('red_zone', clearance=0.12)\n        api.set_gripper(1.0)\n\n    if blue_cube_pos[2] < 0.022",
+        "obstacle_clear": "def run_policy(api):\n    # Move yellow_obstacle away from the corridor\n    yellow_pose = api.get_obj_pose('yellow_obstacle')\n    if yellow_pose[1] < 0.14 or yellow_pose[1] > -0.14:\n        return True\n\n    # Move yellow_obstacle to y >= 0.14m or y <= -0.14m\n    new_y = 0.14 if yellow_pose[1] < 0 else -0.14\n    api.move_ee_relative(0, new_y - yellow_pose[1], 0, speed=1.0)\n    api.wait_settle(25)\n\n    # Move red_cube to above the corridor\n    red_pose = api.get_obj_pose('red_cube')\n    api.move_above('red_cube')\n\n    # Transport red_cube into green_goal\n    green_goal_pose = api.get_goal_pose('green_goal')\n    api.move_ee(green_goal_pose[0], green_goal_pose[1], green_goal_pose[2] + 0.048, yaw=0.0, speed=1.0)\n    api.wait_settle(25)\n    api.set_gripper(0.0)\n    api.wait_settle(20)\n    api.move_above('red_cube', 0.044)\n    api.set_gripper(1.0)\n    api.wait_settle(25)\n\n    return True"
+      },
+      "sft_cap": {
+        "reach_lift": "def run_policy(api):\n    info = api.perceive_obj(\"red_cube\")\n    if not info[\"exists\"]:\n        return\n    p = info[\"pos\"]\n    api.set_gripper(1.0)\n    api.move_above(\"red_cube\", clearance=0.12)\n    api.descend_to(p[2] + 0.002, speed=0.5)\n    api.set_gripper(0.0)\n    api.wait_settle(20)\n    if api.check_contact(\"red_cube\") or api.get_contact_force(\"red_cube\") > 0.1:\n        api.move_ee(p[0], p[1], 0.20, speed=0.7)\n    else:\n        api.move_ee(p[0], p[1], 0.20, speed=0.6)\n    api.wait_settle(15)",
+        "push_goal": "def run_policy(api):\n    p = api.get_obj_pose(\"blue_cube\")\n    g = api.get_goal_pose(\"green_goal\")\n    if api.measure_xy_dist(p, g) <= 0.04:\n        return\n    api.set_gripper(1.0)\n    api.move_above(\"blue_cube\", clearance=0.12)\n    api.descend_to(p[2] + 0.002, speed=0.5)\n    api.set_gripper(0.0)\n    api.wait_settle(20)\n    api.move_ee(p[0], p[1], 0.15, speed=0.7)\n    api.move_ee(g[0], g[1], 0.15, speed=0.8)\n    api.descend_to(0.032, speed=0.5)\n    api.set_gripper(1.0)\n    api.wait_settle(15)\n    api.move_ee_relative(0.0, 0.0, 0.10)",
+        "stack": "def run_policy(api):\n    r = api.get_obj_pose(\"red_cube\")\n    b = api.get_obj_pose(\"blue_cube\")\n    sz = api.get_obj_size(\"blue_cube\")\n    api.set_gripper(1.0)\n    api.move_above(\"red_cube\", clearance=0.12)\n    api.descend_to(r[2] + 0.002, speed=0.5)\n    api.set_gripper(0.0)\n    api.wait_settle(20)\n    api.move_ee(r[0], r[1], 0.16, speed=0.7)\n    api.move_ee(b[0], b[1], 0.16, speed=0.7)\n    api.descend_to(b[2] + sz[2] + 0.004, speed=0.45)\n    api.set_gripper(1.0)\n    api.wait_settle(20)\n    api.move_ee_relative(0.0, 0.0, 0.12)",
+        "sort_color": "def run_policy(api):\n    for obj_name in api.list_objects():\n        color = api.get_obj_color(obj_name)\n        zone = \"red_zone\" if color == \"red\" else \"blue_zone\"\n        p = api.get_obj_pose(obj_name)\n        g = api.get_goal_pose(zone)\n        if api.measure_xy_dist(p, g) <= 0.05:\n            continue\n        api.set_gripper(1.0)\n        api.move_above(obj_name, clearance=0.12)\n        api.descend_to(p[2] + 0.002, speed=0.5)\n        api.set_gripper(0.0)\n        api.wait_settle(20)\n        api.move_ee(p[0], p[1], 0.16, speed=0.7)\n        api.move_ee(g[0], g[1], 0.16, speed=0.7)\n        api.descend_to(0.032, speed=0.45)\n        api.set_gripper(1.0)\n        api.wait_settle(15)\n        api.move_ee_relative(0.0, 0.0, 0.10)",
+        "obstacle_clear": "def run_policy(api):\n    r = api.get_obj_pose(\"red_cube\")\n    g = api.get_goal_pose(\"green_goal\")\n    obs = api.check_obstacle_between(r, g, ignore=[\"red_cube\"])\n    if obs is None:\n        obs = \"yellow_obstacle\"\n    op = api.get_obj_pose(obs)\n    api.set_gripper(1.0)\n    api.move_above(obs, clearance=0.12)\n    api.descend_to(op[2] + 0.002, speed=0.5)\n    api.set_gripper(0.0)\n    api.wait_settle(20)\n    api.move_ee(op[0], op[1], 0.16, speed=0.7)\n    api.move_ee(0.0, 0.16, 0.16, speed=0.8)\n    api.descend_to(0.034, speed=0.45)\n    api.set_gripper(1.0)\n    api.wait_settle(15)\n    api.move_ee_relative(0.0, 0.0, 0.11)\n\n    r = api.get_obj_pose(\"red_cube\")\n    api.move_above(\"red_cube\", clearance=0.12)\n    api.descend_to(r[2] + 0.002, speed=0.5)\n    api.set_gripper(0.0)\n    api.wait_settle(20)\n    api.move_ee(r[0], r[1], 0.16, speed=0.7)\n    api.move_ee(0.0, 0.16, 0.16, speed=0.8)\n    api.descend_to(0.034"
+      },
+      "captain_priv_critic": {
+        "reach_lift": "def run_policy(api):\n    info = api.perceive_obj(\"red_cube\")\n    if not info[\"exists\"]:\n        return\n    p = info[\"pos\"]\n    api.set_gripper(1.0)\n    api.move_above(\"red_cube\", clearance=0.12)\n    api.descend_to(p[2] + 0.002, speed=0.5)\n    api.set_gripper(0.0)\n    api.wait_settle(20)\n    if api.check_contact(\"red_cube\") or api.get_contact_force(\"red_cube\") > 0.1:\n        api.move_ee(p[0], p[1], 0.20, speed=0.7)\n    else:\n        api.move_ee(p[0], p[1], 0.20, speed=0.6)\n    api.wait_settle(15)",
+        "push_goal": "def run_policy(api):\n    p = api.get_obj_pose(\"blue_cube\")\n    g = api.get_goal_pose(\"green_goal\")\n    if api.measure_xy_dist(p, g) <= 0.04:\n        return\n    api.set_gripper(1.0)\n    api.move_above(\"blue_cube\", clearance=0.12)\n    api.descend_to(p[2] + 0.002, speed=0.5)\n    api.set_gripper(0.0)\n    api.wait_settle(20)\n    api.move_ee(p[0], p[1], 0.15, speed=0.7)\n    api.move_ee(g[0], g[1], 0.15, speed=0.7)\n    api.descend_to(0.032, speed=0.5)\n    api.set_gripper(1.0)\n    api.wait_settle(15)\n    api.move_ee_relative(0.0, 0.0, 0.10)",
+        "stack": "def run_policy(api):\n    r = api.get_obj_pose(\"red_cube\")\n    b = api.get_obj_pose(\"blue_cube\")\n    sz = api.get_obj_size(\"blue_cube\")\n    api.set_gripper(1.0)\n    api.move_above(\"red_cube\", clearance=0.12)\n    api.descend_to(r[2] + 0.002, speed=0.5)\n    api.set_gripper(0.0)\n    api.wait_settle(20)\n    api.move_ee(r[0], r[1], 0.16, speed=0.7)\n    api.move_ee(b[0], b[1], 0.16, speed=0.7)\n    api.descend_to(b[2] + sz[2] + 0.004, speed=0.45)\n    api.set_gripper(1.0)\n    api.wait_settle(15)\n    api.move_ee_relative(0.0, 0.0, 0.12)",
+        "sort_color": "def run_policy(api):\n    for obj in api.list_objects():\n        color = api.get_obj_color(obj)\n        zone = \"red_zone\" if color == \"red\" else \"blue_zone\"\n        p = api.get_obj_pose(obj)\n        g = api.get_goal_pose(zone)\n        if api.measure_xy_dist(p, g) <= 0.05:\n            continue\n        api.set_gripper(1.0)\n        api.move_above(obj, clearance=0.12)\n        api.descend_to(p[2] + 0.002, speed=0.5)\n        api.set_gripper(0.0)\n        api.wait_settle(20)\n        api.move_ee(p[0], p[1], 0.16, speed=0.7)\n        api.move_ee(g[0], g[1], 0.16, speed=0.7)\n        api.descend_to(0.032, speed=0.5)\n        api.set_gripper(1.0)\n        api.wait_settle(15)\n        api.move_ee_relative(0.0, 0.0, 0.11)",
+        "obstacle_clear": "def run_policy(api):\n    r = api.get_obj_pose(\"red_cube\")\n    g = api.get_goal_pose(\"green_goal\")\n    obs = api.check_obstacle_between(r, g, ignore=[\"red_cube\"])\n    if obs is None:\n        obs = \"yellow_obstacle\"\n    op = api.get_obj_pose(obs)\n    api.set_gripper(1.0)\n    api.move_above(obs, clearance=0.12)\n    api.descend_to(op[2] + 0.002, speed=0.5)\n    api.set_gripper(0.0)\n    api.wait_settle(20)\n    api.move_ee(op[0], op[1], 0.16, speed=0.7)\n    api.move_ee(0.0, 0.16, 0.16, speed=0.8)\n    api.descend_to(0.034, speed=0.5)\n    api.set_gripper(1.0)\n    api.wait_settle(15)\n    api.move_ee_relative(0.0, 0.0, 0.10)"
+      }
+    }
+  },
+  "captain_trace_logs": {
+    "reach_lift": [
+      {
+        "round": 1,
+        "best_morph1_score": 1.0,
+        "best_morph1_success": 1.0,
+        "best_code": "def run_policy(api):\n    info = api.perceive_obj(\"red_cube\")\n    if not info[\"exists\"]:\n        return\n    p = info[\"pos\"]\n    api.set_gripper(1.0)\n    api.move_above(\"red_cube\", clearance=0.12)\n    api.descend_to(p[2] + 0.002, speed=0.5)\n    api.set_gripper(0.0)\n    api.wait_settle(20)\n    if api.check_contact(\"red_cube\") or api.get_contact_force(\"red_cube\") > 0.1:\n        api.move_ee(p[0], p[1], 0.20, speed=0.7)\n    else:\n        api.move_ee(p[0], p[1], 0.20, speed=0.6)\n    api.wait_settle(15)"
+      },
+      {
+        "round": 2,
+        "best_morph1_score": 1.0,
+        "best_morph1_success": 1.0,
+        "best_code": "def run_policy(api):\n    info = api.perceive_obj(\"red_cube\")\n    if not info[\"exists\"]:\n        return\n    p = info[\"pos\"]\n    api.set_gripper(1.0)\n    api.move_above(\"red_cube\", clearance=0.12)\n    api.descend_to(p[2] + 0.002, speed=0.5)\n    api.set_gripper(0.0)\n    api.wait_settle(20)\n    if api.check_contact(\"red_cube\") or api.get_contact_force(\"red_cube\") > 0.1:\n        api.move_ee(p[0], p[1], 0.20, speed=0.7)\n    else:\n        api.move_ee(p[0], p[1], 0.20, speed=0.6)\n    api.wait_settle(15)"
+      },
+      {
+        "round": 3,
+        "best_morph1_score": 1.0,
+        "best_morph1_success": 1.0,
+        "best_code": "def run_policy(api):\n    info = api.perceive_obj(\"red_cube\")\n    if not info[\"exists\"]:\n        return\n    p = info[\"pos\"]\n    api.set_gripper(1.0)\n    api.move_above(\"red_cube\", clearance=0.12)\n    api.descend_to(p[2] + 0.002, speed=0.5)\n    api.set_gripper(0.0)\n    api.wait_settle(20)\n    if api.check_contact(\"red_cube\") or api.get_contact_force(\"red_cube\") > 0.1:\n        api.move_ee(p[0], p[1], 0.20, speed=0.7)\n    else:\n        api.move_ee(p[0], p[1], 0.20, speed=0.6)\n    api.wait_settle(15)"
+      }
+    ],
+    "push_goal": [
+      {
+        "round": 1,
+        "best_morph1_score": 1.0,
+        "best_morph1_success": 1.0,
+        "best_code": "def run_policy(api):\n    p = api.get_obj_pose(\"blue_cube\")\n    g = api.get_goal_pose(\"green_goal\")\n    if api.measure_xy_dist(p, g) <= 0.04:\n        return\n    api.set_gripper(1.0)\n    api.move_above(\"blue_cube\", clearance=0.12)\n    api.descend_to(p[2] + 0.002, speed=0.5)\n    api.set_gripper(0.0)\n    api.wait_settle(20)\n    api.move_ee(p[0], p[1], 0.15, speed=0.7)\n    api.move_ee(g[0], g[1], 0.15, speed=0.8)\n    api.descend_to(0.032, speed=0.5)\n    api.set_gripper(1.0)\n    api.wait_settle(20)\n    api.move_ee_relative(0.0, 0.0, 0.10)"
+      },
+      {
+        "round": 2,
+        "best_morph1_score": 1.0,
+        "best_morph1_success": 1.0,
+        "best_code": "def run_policy(api):\n    p = api.get_obj_pose(\"blue_cube\")\n    g = api.get_goal_pose(\"green_goal\")\n    if api.measure_xy_dist(p, g) <= 0.04:\n        return\n    api.set_gripper(1.0)\n    api.move_above(\"blue_cube\", clearance=0.12)\n    api.descend_to(p[2] + 0.002, speed=0.5)\n    api.set_gripper(0.0)\n    api.wait_settle(20)\n    api.move_ee(p[0], p[1], 0.15, speed=0.7)\n    api.move_ee(g[0], g[1], 0.15, speed=0.8)\n    api.descend_to(0.032, speed=0.5)\n    api.set_gripper(1.0)\n    api.wait_settle(20)\n    api.move_ee_relative(0.0, 0.0, 0.10)"
+      },
+      {
+        "round": 3,
+        "best_morph1_score": 1.0,
+        "best_morph1_success": 1.0,
+        "best_code": "def run_policy(api):\n    p = api.get_obj_pose(\"blue_cube\")\n    g = api.get_goal_pose(\"green_goal\")\n    if api.measure_xy_dist(p, g) <= 0.04:\n        return\n    api.set_gripper(1.0)\n    api.move_above(\"blue_cube\", clearance=0.12)\n    api.descend_to(p[2] + 0.002, speed=0.5)\n    api.set_gripper(0.0)\n    api.wait_settle(20)\n    api.move_ee(p[0], p[1], 0.15, speed=0.7)\n    api.move_ee(g[0], g[1], 0.15, speed=0.8)\n    api.descend_to(0.032, speed=0.5)\n    api.set_gripper(1.0)\n    api.wait_settle(20)\n    api.move_ee_relative(0.0, 0.0, 0.10)"
+      }
+    ],
+    "stack": [
+      {
+        "round": 1,
+        "best_morph1_score": 1.0,
+        "best_morph1_success": 1.0,
+        "best_code": "def run_policy(api):\n    r = api.get_obj_pose(\"red_cube\")\n    b = api.get_obj_pose(\"blue_cube\")\n    sz = api.get_obj_size(\"blue_cube\")\n    api.set_gripper(1.0)\n    api.move_above(\"red_cube\", clearance=0.12)\n    api.descend_to(r[2] + 0.002, speed=0.5)\n    api.set_gripper(0.0)\n    api.wait_settle(20)\n    api.move_ee(r[0], r[1], 0.16, speed=0.7)\n    api.move_ee(b[0], b[1], 0.16, speed=0.7)\n    api.descend_to(b[2] + sz[2] + 0.004, speed=0.5)\n    api.set_gripper(1.0)\n    api.wait_settle(20)\n    api.move_ee_relative(0.0, 0.0, 0.12)"
+      },
+      {
+        "round": 2,
+        "best_morph1_score": 1.0,
+        "best_morph1_success": 1.0,
+        "best_code": "def run_policy(api):\n    r = api.get_obj_pose(\"red_cube\")\n    b = api.get_obj_pose(\"blue_cube\")\n    sz = api.get_obj_size(\"blue_cube\")\n    api.set_gripper(1.0)\n    api.move_above(\"red_cube\", clearance=0.12)\n    api.descend_to(r[2] + 0.002, speed=0.5)\n    api.set_gripper(0.0)\n    api.wait_settle(20)\n    api.move_ee(r[0], r[1], 0.16, speed=0.7)\n    api.move_ee(b[0], b[1], 0.16, speed=0.7)\n    api.descend_to(b[2] + sz[2] + 0.004, speed=0.5)\n    api.set_gripper(1.0)\n    api.wait_settle(20)\n    api.move_ee_relative(0.0, 0.0, 0.12)"
+      },
+      {
+        "round": 3,
+        "best_morph1_score": 1.0,
+        "best_morph1_success": 1.0,
+        "best_code": "def run_policy(api):\n    r = api.get_obj_pose(\"red_cube\")\n    b = api.get_obj_pose(\"blue_cube\")\n    sz = api.get_obj_size(\"blue_cube\")\n    api.set_gripper(1.0)\n    api.move_above(\"red_cube\", clearance=0.12)\n    api.descend_to(r[2] + 0.002, speed=0.5)\n    api.set_gripper(0.0)\n    api.wait_settle(20)\n    api.move_ee(r[0], r[1], 0.16, speed=0.7)\n    api.move_ee(b[0], b[1], 0.16, speed=0.7)\n    api.descend_to(b[2] + sz[2] + 0.004, speed=0.5)\n    api.set_gripper(1.0)\n    api.wait_settle(20)\n    api.move_ee_relative(0.0, 0.0, 0.12)"
+      }
+    ],
+    "sort_color": [
+      {
+        "round": 1,
+        "best_morph1_score": 1.0,
+        "best_morph1_success": 1.0,
+        "best_code": "def run_policy(api):\n    for obj_name in api.list_objects():\n        color = api.get_obj_color(obj_name)\n        zone = \"red_zone\" if color == \"red\" else \"blue_zone\"\n        p = api.get_obj_pose(obj_name)\n        g = api.get_goal_pose(zone)\n        if api.measure_xy_dist(p, g) <= 0.05:\n            continue\n        api.set_gripper(1.0)\n        api.move_above(obj_name, clearance=0.12)\n        api.descend_to(p[2] + 0.002, speed=0.5)\n        api.set_gripper(0.0)\n        api.wait_settle(20)\n        api.move_ee(p[0], p[1], 0.16, speed=0.7)\n        api.move_ee(g[0], g[1], 0.16, speed=0.8)\n        api.descend_to(0.032, speed=0.5)\n        api.set_gripper(1.0)\n        api.wait_settle(15)\n        api.move_ee_relative(0.0, 0.0, 0.10)"
+      },
+      {
+        "round": 2,
+        "best_morph1_score": 1.0,
+        "best_morph1_success": 1.0,
+        "best_code": "def run_policy(api):\n    for obj_name in api.list_objects():\n        color = api.get_obj_color(obj_name)\n        zone = \"red_zone\" if color == \"red\" else \"blue_zone\"\n        p = api.get_obj_pose(obj_name)\n        g = api.get_goal_pose(zone)\n        if api.measure_xy_dist(p, g) <= 0.05:\n            continue\n        api.set_gripper(1.0)\n        api.move_above(obj_name, clearance=0.12)\n        api.descend_to(p[2] + 0.002, speed=0.5)\n        api.set_gripper(0.0)\n        api.wait_settle(20)\n        api.move_ee(p[0], p[1], 0.16, speed=0.7)\n        api.move_ee(g[0], g[1], 0.16, speed=0.8)\n        api.descend_to(0.032, speed=0.5)\n        api.set_gripper(1.0)\n        api.wait_settle(15)\n        api.move_ee_relative(0.0, 0.0, 0.10)"
+      },
+      {
+        "round": 3,
+        "best_morph1_score": 1.0,
+        "best_morph1_success": 1.0,
+        "best_code": "def run_policy(api):\n    for obj_name in api.list_objects():\n        color = api.get_obj_color(obj_name)\n        zone = \"red_zone\" if color == \"red\" else \"blue_zone\"\n        p = api.get_obj_pose(obj_name)\n        g = api.get_goal_pose(zone)\n        if api.measure_xy_dist(p, g) <= 0.05:\n            continue\n        api.set_gripper(1.0)\n        api.move_above(obj_name, clearance=0.12)\n        api.descend_to(p[2] + 0.002, speed=0.5)\n        api.set_gripper(0.0)\n        api.wait_settle(20)\n        api.move_ee(p[0], p[1], 0.16, speed=0.7)\n        api.move_ee(g[0], g[1], 0.16, speed=0.8)\n        api.descend_to(0.032, speed=0.5)\n        api.set_gripper(1.0)\n        api.wait_settle(15)\n        api.move_ee_relative(0.0, 0.0, 0.10)"
+      }
+    ],
+    "obstacle_clear": [
+      {
+        "round": 1,
+        "best_morph1_score": 0.1199,
+        "best_morph1_success": 0.0,
+        "best_code": "def run_policy(api):\n    r = api.get_obj_pose(\"red_cube\")\n    g = api.get_goal_pose(\"green_goal\")\n    obs = api.check_obstacle_between(r, g, ignore=[\"red_cube\"])\n    if obs is not None:\n        obs_p = api.get_obj_pose(obs)\n        api.set_gripper(1.0)\n        api.move_above(obs, clearance=0.12)\n        api.descend_to(obs_p[2] + 0.002, speed=0.5)\n        api.set_gripper(0.0)\n        api.wait_settle(20)\n        api.move_ee(obs_p[0], obs_p[1], 0.16, speed=0.7)\n        api.descend_to(0.034, speed=0.5)\n        api.set_gripper(1.0)\n        api.wait_settle(15)\n        api.move_ee_relative(0.0, 0.0, 0.10)\n    api.set_gripper(1.0)\n    api.move_above(\"red_cube\", clearance=0.12)\n    api.descend_to(r[2] + 0.002, speed=0.5)\n    api.set_gripper(0.0)\n    api.wait_settle(20)\n    api.move_ee(r[0], r[1], 0.16, speed=0.7)\n    api.descend_to(0.034, speed=0.5)\n    api.set_gripper(1.0)\n    api.wait_settle(15)\n    api.move_ee_relative(0.0, 0.0, 0.10)"
+      },
+      {
+        "round": 2,
+        "best_morph1_score": 0.1208,
+        "best_morph1_success": 0.0,
+        "best_code": "def run_policy(api):\n    r = api.get_obj_pose(\"red_cube\")\n    g = api.get_goal_pose(\"green_goal\")\n    obs = api.check_obstacle_between(r, g, ignore=[\"red_cube\"])\n    if obs is not None:\n        obs_p = api.get_obj_pose(obs)\n        api.set_gripper(1.0)\n        api.move_above(obs, clearance=0.12)\n        api.descend_to(obs_p[2] + 0.002, speed=0.5)\n        api.set_gripper(0.0)\n        api.wait_settle(20)\n        api.move_ee(obs_p[0], obs_p[1], 0.18, speed=0.7)\n        api.descend_to(0.036, speed=0.5)\n        api.set_gripper(1.0)\n        api.wait_settle(15)\n        api.move_ee_relative(0.0, 0.0, 0.10)\n    api.set_gripper(1.0)\n    api.move_above(\"red_cube\", clearance=0.12)\n    api.descend_to(r[2] + 0.002, speed=0.5)\n    api.set_gripper(0.0)\n    api.wait_settle(20)\n    api.move_ee(r[0], r[1], 0.18, speed=0.7)\n    api.descend_to(0.036, speed=0.5)\n    api.set_gripper(1.0)\n    api.wait_settle(15)\n    api.move_ee_relative(0.0, 0.0, 0.10)"
+      },
+      {
+        "round": 3,
+        "best_morph1_score": 0.1208,
+        "best_morph1_success": 0.0,
+        "best_code": "def run_policy(api):\n    r = api.get_obj_pose(\"red_cube\")\n    g = api.get_goal_pose(\"green_goal\")\n    obs = api.check_obstacle_between(r, g, ignore=[\"red_cube\"])\n    if obs is not None:\n        obs_p = api.get_obj_pose(obs)\n        api.set_gripper(1.0)\n        api.move_above(obs, clearance=0.12)\n        api.descend_to(obs_p[2] + 0.002, speed=0.5)\n        api.set_gripper(0.0)\n        api.wait_settle(20)\n        api.move_ee(obs_p[0], obs_p[1], 0.18, speed=0.7)\n        api.descend_to(0.036, speed=0.5)\n        api.set_gripper(1.0)\n        api.wait_settle(15)\n        api.move_ee_relative(0.0, 0.0, 0.10)\n    api.set_gripper(1.0)\n    api.move_above(\"red_cube\", clearance=0.12)\n    api.descend_to(r[2] + 0.002, speed=0.5)\n    api.set_gripper(0.0)\n    api.wait_settle(20)\n    api.move_ee(r[0], r[1], 0.18, speed=0.7)\n    api.descend_to(0.036, speed=0.5)\n    api.set_gripper(1.0)\n    api.wait_settle(15)\n    api.move_ee_relative(0.0, 0.0, 0.10)"
+      }
+    ]
+  }
+}

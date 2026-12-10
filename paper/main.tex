@@ -1,0 +1,222 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{courier}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{natbib}
+\usepackage{caption}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
+\lstset{basicstyle=\ttfamily\scriptsize,breaklines=true,frame=single,columns=fullflexible}
+\graphicspath{{../figures/}}
+
+\title{Zero-Shot Morphology Transfer via Privileged-Physics Code-as-Policy:\\One 22-Primitive API Across 4 Distinct Robots}
+\author{CaPtain Four-Morphologies Project\\\small\url{https://github.com/solanaminter/captain-four-morphologies}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We test whether robot policies written as code against a morphology-agnostic API transfer zero-shot to new robot bodies.
+We build four MuJoCo robots---a 6-DoF articulated arm, a 4-DoF Cartesian gantry, a 2-link planar SCARA arm with a vertical
+quill, and a dual-arm bimanual rig---behind one 22-primitive Python API (perception, measurement, proprioception/contact,
+IK motion, actuation), and five tabletop tasks. All learning uses only the 6-DoF arm. A joint-space BC+RL policy reaches
+100.0\% success on the source arm but 0.2\% (95\% CI [0.0, 0.7]) on the three unseen robots. Code-as-Policy programs from a
+LoRA-fine-tuned Qwen2.5-Coder-3B, with or without privileged-physics critic refinement, keep 80.0\% success on every robot
+(100\% retention; 4 of 5 tasks solved everywhere, obstacle-clear solved nowhere). The base model without fine-tuning scores
+0\% (80\% of executions raise API-misuse errors), and removing 10 measurement/contact/object-metadata primitives drops
+zero-shot success to 7.3\%. The privileged critic raised mean critic score from 0.800 to 0.873 and removed all runtime
+errors, but did not change success relative to SFT or a binary-success critic. The transfer we measure comes from the API
+abstraction, not from critic refinement. All numbers come from 3 seeds and 150 episodes per robot per method, executed on
+Modal A10G GPUs with MuJoCo.
+\end{abstract}
+
+\section{Introduction}
+Policies that output joint commands are tied to the kinematics of the robot they were trained on. Code-as-Policies
+\citep{liang2023code} and related work \citep{singh2023progprompt,ahn2022saycan,huang2022inner} instead have language
+models write programs over perception and motion primitives. If the primitives hide the robot's kinematics, one program
+could in principle run on any body that implements them. Prior cross-embodiment work learns shared representations or
+modular policies \citep{gupta2017invariant,huang2020smp,padalkar2024openx}; here we ask a narrower question with
+a controlled testbed: \emph{with the morphology-specific IK placed under a fixed API, do programs learned on one robot run
+unchanged on three others, and does a privileged-physics critic help?}
+
+The privileged critic follows the asymmetric actor-critic idea \citep{pinto2018asymmetric}: during training only, the
+evaluator reads exact simulator state (6D object poses, contact forces, end-effector path) that the policy never sees,
+and returns a dense score and text diagnostics. We use it to select and refine LLM-written programs in a
+Best-of-$N$ loop, similar in spirit to execution-feedback refinement \citep{madaan2023selfrefine,wang2023voyager,ma2023eureka}.
+
+\paragraph{Contributions.}
+(1) A four-morphology MuJoCo testbed with one 22-primitive API and five tasks (\S\ref{sec:setup}).
+(2) A controlled comparison of joint-space BC+RL, zero-shot LLM code, SFT code, and privileged-critic refinement, trained
+only on the 6-DoF arm, with binary-critic and reduced-API ablations (\S\ref{sec:methods}).
+(3) Results over 3 seeds with bootstrap CIs and paired exact tests, including negative results for the critic (\S\ref{sec:results}).
+(4) Open code, raw episode logs, and an interactive Three.js replay of the recorded MuJoCo trajectories.
+
+\section{Testbed}\label{sec:setup}
+\paragraph{Robots.} All robots are MJCF models simulated in MuJoCo \citep{todorov2012mujoco} with position actuators,
+gravity compensation, and a two-finger parallel gripper:
+\textbf{M1} 6-DoF articulated arm (source);
+\textbf{M2} 4-DoF Cartesian gantry ($x,y,z$ prismatic + yaw);
+\textbf{M3} 2-link horizontal SCARA arm with a prismatic vertical quill and wrist yaw;
+\textbf{M4} dual-arm rig with two opposing 4-DoF arms; while the gripper is open and the end-effector is high, the API
+switches control to the arm on the target's side of the table.
+Each robot has a different actuator count and joint semantics, so a joint-space policy cannot be reused directly.
+
+\paragraph{The 22-primitive API.} {\sloppy Every robot implements the same interface:
+\emph{perception} (6): \texttt{perceive\_obj, list\_objects, get\_obj\_pose, get\_obj\_color, get\_obj\_size, get\_goal\_pose};
+\emph{measurement} (5): \texttt{measure\_dist, measure\_xy\_dist, measure\_z\_gap, is\_within\_reach, check\_obstacle\_between};
+\emph{proprioception/physics} (4): \texttt{get\_ee\_pose, get\_gripper\_state, check\_contact, get\_contact\_force};
+\emph{motion/IK} (5): \texttt{move\_ee, move\_ee\_relative, move\_above, descend\_to, retreat\_home};
+\emph{actuation} (2): \texttt{set\_gripper, wait\_settle}.
+Morphology-specific inverse kinematics (closed-form solvers for each robot) lives below this line and is
+hand-written. The reduced 12-primitive ablation removes the measurement and contact primitives and object
+color/size metadata.\par} Programs run in a sandbox that exposes only the API object, a restricted set of builtins, \texttt{math}, and \texttt{numpy}.
+
+\paragraph{Tasks.} \emph{reach\_lift} (grasp a cube and lift it), \emph{push\_goal} (move a cube into a goal zone),
+\emph{stack} (place red cube on blue cube), \emph{sort\_color} (put two cubes in color-matched zones), and
+\emph{obstacle\_clear} (move an obstacle aside, then deliver a cube to a goal). Object positions are randomized per episode seed.
+Success is checked from simulator state with task-specific tolerances.
+
+\paragraph{Privileged-physics critic.} For an episode the critic computes a dense task score from exact poses
+(e.g.\ lift height, placement error, stack alignment), subtracts penalties for peak contact force above 45\,N and
+end-effector path length above 1.8\,m, adds 0.15 on success, and clips to $[0,1]$. It also returns text diagnostics
+(e.g.\ ``stack failed: xy\_err=0.166\,m (need $\le$0.038\,m)''). The policy never sees these quantities.
+
+\section{Methods}\label{sec:methods}
+All methods use only M1 for training, selection and refinement. Evaluation uses 10 held-out scenes per task per seed
+(50 episodes per robot per seed, 150 per robot per method over seeds 0, 1, 2); scenes are identical across methods.
+
+\paragraph{Joint-space BC+RL.} One MLP per task (3 hidden layers, 256 units, LayerNorm, SiLU) maps a 39-D observation
+(joint positions, previous joint command, end-effector and object positions, end-effector-relative object/goal vectors,
+gripper state, episode phase) to an 8-D absolute joint command. It is trained by behavior cloning on 80 scripted-expert
+demonstrations per task on M1, with DART-style noise injection \citep{laskey2017dart} in two of every three demos, followed by two rounds
+of reward-weighted regression \citep{peters2007rwr} on its own M1 rollouts weighted by the critic score. On other robots
+the command vector is truncated or zero-padded to the robot's actuator count.
+
+\paragraph{Zero-shot LLM CaP.} Qwen2.5-Coder-3B-Instruct \citep{hui2024qwen25coder} receives the API documentation and the
+task description and writes a \texttt{run\_policy(api)} function (one sample per task per seed, temperature 0.65).
+
+\paragraph{SFT CaP.} A LoRA adapter \citep{hu2022lora} ($r{=}16$, $\alpha{=}32$, attention projections) is trained for 6
+epochs on one hand-written reference program per task, each verified to succeed on M1 before training. The evaluation
+prompt is the same as the training prompt, so this condition largely measures whether the model reproduces a known
+M1 program; it is a deliberately strong upper reference for ``learned on M1''.
+
+\paragraph{CaPtain (privileged critic).} Starting from the SFT model, $K{=}3$ rounds of Best-of-$N$ ($N{=}4$) generation;
+each candidate runs on 3 M1 validation scenes and the candidate with the highest mean critic score is kept. From round 2
+the prompt includes the current best program and the critic's score and diagnostics. The final program is frozen and
+executed unchanged on M1--M4.
+
+\paragraph{Ablations.} \emph{Binary critic}: same loop and budget, but selection and feedback use only the pass/fail rate.
+\emph{12-primitive API}: same loop ($K{=}2$, $N{=}3$) with the reduced API in documentation and sandbox.
+\emph{Refinement rounds}: the best program after rounds 1--3 is evaluated on all robots.
+
+\paragraph{Statistics.} We report mean $\pm$ SD over seeds, 95\% percentile bootstrap CIs \citep{efron1979bootstrap}
+over episodes (4{,}000 resamples), exact McNemar tests \citep{mcnemar1947} on paired episodes (same scene, same robot),
+and Fisher exact tests for source vs.\ zero-shot within a method.
+
+\section{Results}\label{sec:results}
+\input{tables.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig1_transfer_matrix.png}
+\caption{(A) Success-rate transfer matrix, mean $\pm$ SD over 3 seeds. Left of the dashed line: source robot.
+(B) Source vs.\ pooled zero-shot success with 95\% bootstrap CIs.}
+\label{fig:transfer}
+\end{figure}
+
+\paragraph{Joint-space policies do not transfer.} The BC+RL baseline solves 100.0\% of held-out M1 episodes in all
+three seeds, so it is a competent source policy. On the unseen robots it solves 0.2\% (1 of 450 episodes;
+Table~\ref{tab:transfer}, Fig.~\ref{fig:transfer}); the drop is significant (Fisher $p<10^{-140}$, Table~\ref{tab:stats}).
+Its mean critic score on M2--M4 is 0.177: the commands move the new robots, but not to useful places.
+
+\paragraph{API-level programs transfer with no loss.} SFT CaP and CaPtain each reach 80.0\% on M1 and 80.0\% on each of
+M2, M3 and M4 (SD 0.0 across seeds). Per task (Table~\ref{tab:pertask}, Fig.~\ref{fig:pertask}), reach\_lift, push\_goal,
+stack and sort\_color are solved in every episode on every robot, and obstacle\_clear in none. Against joint BC+RL on
+the same zero-shot scenes, CaPtain wins 359 paired episodes and loses 0 (McNemar $p=1.7\times10^{-108}$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{fig2_per_task_breakdown.png}
+\caption{Per-task zero-shot success on Morphs 2--4 (mean $\pm$ SD across the three unseen robots).}
+\label{fig:pertask}
+\end{figure}
+
+\paragraph{The base model cannot use the API unaided.} Without fine-tuning, Qwen2.5-Coder-3B scores 0\% everywhere. 80\% of
+its executions raise errors such as calling \texttt{get\_goal\_pose} on an object (\texttt{KeyError}), passing unsupported keyword
+arguments, or calling primitives as free functions; the rest run but fail the task.
+
+\paragraph{Measurement and contact primitives matter.} With the 12-primitive API, refinement finds programs that succeed in
+7.3\% of zero-shot episodes, almost all on push\_goal (Table~\ref{tab:pertask}); the full API is 72.7\,pp higher
+(McNemar $p=7.3\times10^{-99}$). Removing primitives did not create a transfer gap (7.3\% on M1 and on M2--M4); it made
+the tasks harder to program on every robot.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig3_ablations_refinement.png}
+\caption{(A) Mean privileged-critic score after $K$ refinement rounds on M1, evaluated on all four robots; zero-shot success
+is annotated and stays at 80\%. (B) Zero-shot success of each component ablation with 95\% bootstrap CIs.}
+\label{fig:ablations}
+\end{figure}
+
+\paragraph{The privileged critic did not improve success.} CaPtain, the binary-critic ablation, and SFT all score 80.0\%
+on every robot; McNemar tests find no discordant pairs ($p=1.0$). The critic did change program quality in two ways:
+mean critic score on M2--M4 rose from 0.800 (SFT) to 0.873 (CaPtain) vs.\ 0.806 (binary critic), and the runtime-error
+rate fell from 20.0\% (SFT) and 13.3\% (binary) to 0.0\%. The critic-score gain appeared in round 1 and stayed flat for rounds 2--3
+(Fig.~\ref{fig:ablations}A). On obstacle\_clear, the best candidate's M1 critic score was 0.12 in all rounds: the
+diagnostics stated the required obstacle displacement, but no sampled program moved the cube to the goal.
+
+\paragraph{Physical behavior is consistent across bodies.} Fig.~\ref{fig:transfer4}B shows the per-frame critic score
+of the seed-0 CaPtain stack program replayed on each robot. The curves have the same stages (approach, grasp, transport,
+place) with small timing differences, and peak contact forces of 13.3--14.1\,N. Fig.~\ref{fig:transfer4}A shows that, over
+methods and robots, critic score and success are tightly related.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig4_physics_trajectories.png}
+\caption{(A) Mean critic score vs.\ success for every method--robot pair (marker shape = robot).
+(B) Critic score over the recorded MuJoCo rollout of one CaPtain stack program on all four robots.}
+\label{fig:transfer4}
+\end{figure}
+
+\section{Discussion and Limitations}
+\textbf{What transfers.} In this testbed the transferable unit is the program over Cartesian primitives, and the
+morphology-specific work is done by hand-written IK and gripper adapters below the API. The result supports the claim that
+a well-designed embodiment-agnostic API makes code policies portable; it does not show that the model learned anything
+morphology-invariant beyond the API.
+
+\textbf{The critic hypothesis is not supported for success.} The privileged critic matched a binary critic and plain SFT on
+success. With one verified demo per task and a 3B model, SFT already reproduces working programs for four tasks, and Best-of-4
+sampling never produced a working obstacle\_clear program, leaving the critic nothing to select. Larger models, more
+candidates, or harder tasks with partial solutions may show a difference; we did not test that.
+
+\textbf{Statistical caveats.} Each seed yields one program per task, executed on 10 scenes per robot, so episodes are
+not independent draws of the policy. Episode-level McNemar and bootstrap intervals therefore overstate precision. Seed-level
+SD is 0 for all code-policy conditions, so the qualitative conclusions do not depend on this choice.
+
+\textbf{Scope.} Simulation only; one active end-effector at a time (no coordinated bimanual lifting); a shared tabletop
+workspace; five pick/place-style tasks; one LLM size. The joint-space baseline is per-task and trained on scripted
+demonstrations, and its transfer uses naive actuator truncation/padding; cross-embodiment methods with learned
+morphology encodings \citep{huang2020smp} would be a stronger comparison.
+
+\section{Reproducibility}
+\sloppy
+\texttt{modal run modal\_run.py} runs 3 joint-space seeds (CPU containers) and 3 LLM seeds (A10G) in parallel and writes per-seed
+raw logs to \texttt{results/per\_seed/}; the measured run took 235--246\,s per joint seed and 539--597\,s per LLM seed.
+\texttt{python -m src.metrics}, \texttt{python -m src.make\_figures} and \texttt{python -m src.make\_tables} regenerate
+all statistics, figures and tables in this paper from those files.
+
+\appendix
+\section{Example transferred program}
+The seed-0 CaPtain program for \emph{stack}, executed unchanged on all four robots (all succeed):
+\lstinputlisting{stack_program.py}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

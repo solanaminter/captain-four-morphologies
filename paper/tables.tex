@@ -1,0 +1,66 @@
+\begin{table*}[t]
+\centering
+\caption{Zero-shot morphology transfer. Success rate (\%) as mean $\pm$ SD over 3 seeds (50 episodes per robot per seed). Zero-shot column: pooled Morphs 2--4 ($n=450$) with 95\% bootstrap CI. Critic: mean privileged-physics critic score on Morphs 2--4.}
+\label{tab:transfer}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+Method & 6-DoF arm (src) & Gantry & 2-link planar & Dual-arm & Zero-shot M2--4 [95\% CI] & Critic & Err.\ rate \\
+\midrule
+Joint-space BC+RL & 100.0$\pm$0.0 & 0.0$\pm$0.0 & 0.0$\pm$0.0 & 0.7$\pm$1.1 & 0.2 [0.0, 0.7] & 0.177 & -- \\
+Zero-shot LLM CaP & 0.0$\pm$0.0 & 0.0$\pm$0.0 & 0.0$\pm$0.0 & 0.0$\pm$0.0 & 0.0 [0.0, 0.0] & 0.063 & 80.0 \\
+SFT CaP (Morph 1) & 80.0$\pm$0.0 & 80.0$\pm$0.0 & 80.0$\pm$0.0 & 80.0$\pm$0.0 & 80.0 [76.4, 83.6] & 0.800 & 20.0 \\
+CaPtain (priv.\ critic) & 80.0$\pm$0.0 & 80.0$\pm$0.0 & 80.0$\pm$0.0 & 80.0$\pm$0.0 & 80.0 [76.4, 83.6] & 0.873 & 0.0 \\
+\midrule
+\quad Abl.: binary critic & 80.0$\pm$0.0 & 80.0$\pm$0.0 & 80.0$\pm$0.0 & 80.0$\pm$0.0 & 80.0 [76.4, 83.6] & 0.806 & 13.3 \\
+\quad Abl.: 12-primitive API & 7.3$\pm$11.0 & 6.7$\pm$11.6 & 6.7$\pm$11.6 & 8.7$\pm$10.3 & 7.3 [5.1, 9.8] & 0.243 & 0.0 \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{table}[t]
+\centering
+\caption{Per-task zero-shot success (\%) averaged over Morphs 2--4 and 3 seeds.}
+\label{tab:pertask}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lccccc}
+\toprule
+Method & Reach\&Lift & Push & Stack & Sort & Obst.\ Clear \\
+\midrule
+Joint-space BC+RL & 0.0 & 1.1 & 0.0 & 0.0 & 0.0 \\
+Zero-shot LLM CaP & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 \\
+SFT CaP (Morph 1) & 100.0 & 100.0 & 100.0 & 100.0 & 0.0 \\
+CaPtain (priv.\ critic) & 100.0 & 100.0 & 100.0 & 100.0 & 0.0 \\
+\quad Abl.: binary critic & 100.0 & 100.0 & 100.0 & 100.0 & 0.0 \\
+\quad Abl.: 12-primitive API & 0.0 & 36.7 & 0.0 & 0.0 & 0.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Paired tests on zero-shot episodes (Morphs 2--4, $n=450$ pairs, identical scenes). $b$/$c$: episodes where only CaPtain / only the comparator succeeded.}
+\label{tab:stats}
+\small
+\begin{tabular}{lcccc}
+\toprule
+CaPtain vs. & $\Delta$ (pp) & $b$ & $c$ & McNemar exact $p$ \\
+\midrule
+Joint-space BC+RL & +79.8 & 359 & 0 & $1.7\times10^{-108}$ \\
+Zero-shot LLM CaP & +80.0 & 360 & 0 & $8.5\times10^{-109}$ \\
+SFT CaP (Morph 1) & +0.0 & 0 & 0 & 1.0 \\
+Abl.: binary critic & +0.0 & 0 & 0 & 1.0 \\
+Abl.: 12-primitive API & +72.7 & 327 & 0 & $7.3\times10^{-99}$ \\
+\midrule
+\multicolumn{5}{l}{\emph{Source vs.\ zero-shot within method (Fisher exact):}} \\
+Joint-space BC+RL & -99.8 & \multicolumn{2}{c}{100.0$\to$0.2} & $1.2\times10^{-143}$ \\
+Zero-shot LLM CaP & +0.0 & \multicolumn{2}{c}{0.0$\to$0.0} & 1.0 \\
+SFT CaP (Morph 1) & +0.0 & \multicolumn{2}{c}{80.0$\to$80.0} & 1.0 \\
+CaPtain (priv.\ critic) & +0.0 & \multicolumn{2}{c}{80.0$\to$80.0} & 1.0 \\
+Abl.: binary critic & +0.0 & \multicolumn{2}{c}{80.0$\to$80.0} & 1.0 \\
+Abl.: 12-primitive API & +0.0 & \multicolumn{2}{c}{7.3$\to$7.3} & 1.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
