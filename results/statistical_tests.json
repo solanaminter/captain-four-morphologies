@@ -1,0 +1,367 @@
+{
+  "bootstrap_cis": {
+    "joint_bc_rl": {
+      "source": {
+        "mean": 1.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 150
+      },
+      "zeroshot_m2_m4": {
+        "mean": 0.0022,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0067,
+        "n": 450
+      },
+      "overall": {
+        "mean": 0.2517,
+        "ci_lo": 0.2183,
+        "ci_hi": 0.2867,
+        "n": 600
+      },
+      "per_morphology": {
+        "arm_6dof": {
+          "mean": 1.0,
+          "ci_lo": 1.0,
+          "ci_hi": 1.0,
+          "n": 150
+        },
+        "gantry_4dof": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 150
+        },
+        "planar_2link": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 150
+        },
+        "bimanual_dual": {
+          "mean": 0.0067,
+          "ci_lo": 0.0,
+          "ci_hi": 0.02,
+          "n": 150
+        }
+      }
+    },
+    "zeroshot_llm_cap": {
+      "source": {
+        "mean": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 150
+      },
+      "zeroshot_m2_m4": {
+        "mean": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 450
+      },
+      "overall": {
+        "mean": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 600
+      },
+      "per_morphology": {
+        "arm_6dof": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 150
+        },
+        "gantry_4dof": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 150
+        },
+        "planar_2link": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 150
+        },
+        "bimanual_dual": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 150
+        }
+      }
+    },
+    "sft_cap": {
+      "source": {
+        "mean": 0.8,
+        "ci_lo": 0.7333,
+        "ci_hi": 0.86,
+        "n": 150
+      },
+      "zeroshot_m2_m4": {
+        "mean": 0.8,
+        "ci_lo": 0.7644,
+        "ci_hi": 0.8356,
+        "n": 450
+      },
+      "overall": {
+        "mean": 0.8,
+        "ci_lo": 0.7667,
+        "ci_hi": 0.8317,
+        "n": 600
+      },
+      "per_morphology": {
+        "arm_6dof": {
+          "mean": 0.8,
+          "ci_lo": 0.7333,
+          "ci_hi": 0.86,
+          "n": 150
+        },
+        "gantry_4dof": {
+          "mean": 0.8,
+          "ci_lo": 0.7333,
+          "ci_hi": 0.86,
+          "n": 150
+        },
+        "planar_2link": {
+          "mean": 0.8,
+          "ci_lo": 0.7333,
+          "ci_hi": 0.86,
+          "n": 150
+        },
+        "bimanual_dual": {
+          "mean": 0.8,
+          "ci_lo": 0.7333,
+          "ci_hi": 0.86,
+          "n": 150
+        }
+      }
+    },
+    "captain_priv_critic": {
+      "source": {
+        "mean": 0.8,
+        "ci_lo": 0.7333,
+        "ci_hi": 0.86,
+        "n": 150
+      },
+      "zeroshot_m2_m4": {
+        "mean": 0.8,
+        "ci_lo": 0.7644,
+        "ci_hi": 0.8356,
+        "n": 450
+      },
+      "overall": {
+        "mean": 0.8,
+        "ci_lo": 0.7667,
+        "ci_hi": 0.8317,
+        "n": 600
+      },
+      "per_morphology": {
+        "arm_6dof": {
+          "mean": 0.8,
+          "ci_lo": 0.7333,
+          "ci_hi": 0.86,
+          "n": 150
+        },
+        "gantry_4dof": {
+          "mean": 0.8,
+          "ci_lo": 0.7333,
+          "ci_hi": 0.86,
+          "n": 150
+        },
+        "planar_2link": {
+          "mean": 0.8,
+          "ci_lo": 0.7333,
+          "ci_hi": 0.86,
+          "n": 150
+        },
+        "bimanual_dual": {
+          "mean": 0.8,
+          "ci_lo": 0.7333,
+          "ci_hi": 0.86,
+          "n": 150
+        }
+      }
+    },
+    "binary_critic": {
+      "source": {
+        "mean": 0.8,
+        "ci_lo": 0.7333,
+        "ci_hi": 0.86,
+        "n": 150
+      },
+      "zeroshot_m2_m4": {
+        "mean": 0.8,
+        "ci_lo": 0.7644,
+        "ci_hi": 0.8356,
+        "n": 450
+      },
+      "overall": {
+        "mean": 0.8,
+        "ci_lo": 0.7667,
+        "ci_hi": 0.8317,
+        "n": 600
+      },
+      "per_morphology": {
+        "arm_6dof": {
+          "mean": 0.8,
+          "ci_lo": 0.7333,
+          "ci_hi": 0.86,
+          "n": 150
+        },
+        "gantry_4dof": {
+          "mean": 0.8,
+          "ci_lo": 0.7333,
+          "ci_hi": 0.86,
+          "n": 150
+        },
+        "planar_2link": {
+          "mean": 0.8,
+          "ci_lo": 0.7333,
+          "ci_hi": 0.86,
+          "n": 150
+        },
+        "bimanual_dual": {
+          "mean": 0.8,
+          "ci_lo": 0.7333,
+          "ci_hi": 0.86,
+          "n": 150
+        }
+      }
+    },
+    "reduced_12_primitives": {
+      "source": {
+        "mean": 0.0733,
+        "ci_lo": 0.0333,
+        "ci_hi": 0.12,
+        "n": 150
+      },
+      "zeroshot_m2_m4": {
+        "mean": 0.0733,
+        "ci_lo": 0.0511,
+        "ci_hi": 0.0978,
+        "n": 450
+      },
+      "overall": {
+        "mean": 0.0733,
+        "ci_lo": 0.0533,
+        "ci_hi": 0.095,
+        "n": 600
+      },
+      "per_morphology": {
+        "arm_6dof": {
+          "mean": 0.0733,
+          "ci_lo": 0.0333,
+          "ci_hi": 0.12,
+          "n": 150
+        },
+        "gantry_4dof": {
+          "mean": 0.0667,
+          "ci_lo": 0.0333,
+          "ci_hi": 0.1133,
+          "n": 150
+        },
+        "planar_2link": {
+          "mean": 0.0667,
+          "ci_lo": 0.0333,
+          "ci_hi": 0.1133,
+          "n": 150
+        },
+        "bimanual_dual": {
+          "mean": 0.0867,
+          "ci_lo": 0.0467,
+          "ci_hi": 0.1333,
+          "n": 150
+        }
+      }
+    }
+  },
+  "significance_tests_zeroshot_m2_m4": {
+    "captain_vs_joint_bc_rl": {
+      "delta_zeroshot_pp": 79.78,
+      "captain_better_episodes": 359,
+      "baseline_better_episodes": 0,
+      "mcnemar_p": 1.7031839360032603e-108,
+      "welch_t": 41.972,
+      "welch_p": 1.1898627824089828e-159
+    },
+    "captain_vs_zeroshot_llm_cap": {
+      "delta_zeroshot_pp": 80.0,
+      "captain_better_episodes": 360,
+      "baseline_better_episodes": 0,
+      "mcnemar_p": 8.515919680016301e-109,
+      "welch_t": 42.379,
+      "welch_p": 5.070183801245153e-159
+    },
+    "captain_vs_sft_cap": {
+      "delta_zeroshot_pp": 0.0,
+      "captain_better_episodes": 0,
+      "baseline_better_episodes": 0,
+      "mcnemar_p": 1.0,
+      "welch_t": 0.0,
+      "welch_p": 1.0
+    },
+    "captain_vs_binary_critic": {
+      "delta_zeroshot_pp": 0.0,
+      "captain_better_episodes": 0,
+      "baseline_better_episodes": 0,
+      "mcnemar_p": 1.0,
+      "welch_t": 0.0,
+      "welch_p": 1.0
+    },
+    "captain_vs_reduced_12_primitives": {
+      "delta_zeroshot_pp": 72.67,
+      "captain_better_episodes": 327,
+      "baseline_better_episodes": 0,
+      "mcnemar_p": 7.31511930420656e-99,
+      "welch_t": 32.25,
+      "welch_p": 3.4278292652884e-145
+    }
+  },
+  "source_vs_zeroshot_fisher": {
+    "joint_bc_rl": {
+      "source_success": 1.0,
+      "zeroshot_success": 0.0022,
+      "drop_pp": 99.78,
+      "fisher_p": 1.1816105239454273e-143
+    },
+    "zeroshot_llm_cap": {
+      "source_success": 0.0,
+      "zeroshot_success": 0.0,
+      "drop_pp": 0.0,
+      "fisher_p": 1.0
+    },
+    "sft_cap": {
+      "source_success": 0.8,
+      "zeroshot_success": 0.8,
+      "drop_pp": 0.0,
+      "fisher_p": 1.0
+    },
+    "captain_priv_critic": {
+      "source_success": 0.8,
+      "zeroshot_success": 0.8,
+      "drop_pp": 0.0,
+      "fisher_p": 1.0
+    },
+    "binary_critic": {
+      "source_success": 0.8,
+      "zeroshot_success": 0.8,
+      "drop_pp": 0.0,
+      "fisher_p": 1.0
+    },
+    "reduced_12_primitives": {
+      "source_success": 0.0733,
+      "zeroshot_success": 0.0733,
+      "drop_pp": 0.0,
+      "fisher_p": 1.0
+    }
+  },
+  "execution_error_rate": {
+    "zeroshot_llm_cap": 0.8,
+    "sft_cap": 0.2,
+    "captain_priv_critic": 0.0,
+    "binary_critic": 0.1333,
+    "reduced_12_primitives": 0.0
+  }
+}
